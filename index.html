@@ -1,0 +1,2710 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <!-- WebView & GitHub Anti-Cache Meta Tags -->
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <title>RESELLER HUB - BD UNIQUE BAZAR</title>
+
+    <!-- Google Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <!-- html2canvas for Verified ID Card & White-Label Memo JPG Download -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <!-- Firebase Compat SDK (On-demand Live Chat only -> 10,000+ Concurrent Support) -->
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+
+    <style>
+        :root {
+            --primary: #4f46e5;
+            --primary-dark: #3730a3;
+            --primary-soft: #eef2ff;
+            --accent: #0ea5e9;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --dark: #0f172a;
+            --bg: #f1f5f9;
+            --card: #ffffff;
+            --text: #0f172a;
+            --muted: #64748b;
+            --border: #e2e8f0;
+            --radius: 14px;
+            --shadow: 0 3px 14px rgba(15, 23, 42, 0.06);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Hind Siliguri', sans-serif; -webkit-tap-highlight-color: transparent; }
+        html, body { max-width: 100%; overflow-x: hidden; background: var(--bg); color: var(--text); }
+        body { padding-bottom: 82px; }
+        button, input, select, textarea { font-family: inherit; }
+
+        /* Auth & Pending Lock Screens */
+        .auth-screen {
+            min-height: 100vh;
+            background: linear-gradient(145deg, #0f172a, #312e81 55%, #1e40af);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 18px 14px 40px;
+        }
+        .auth-card {
+            background: #fff;
+            width: 100%;
+            max-width: 470px;
+            border-radius: 20px;
+            padding: 24px 20px;
+            box-shadow: 0 22px 50px rgba(0, 0, 0, 0.35);
+        }
+        .auth-brand { text-align: center; margin-bottom: 16px; }
+        .auth-brand img {
+            width: 58px;
+            height: 58px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2.5px solid var(--primary);
+            margin-bottom: 8px;
+        }
+        .auth-brand h1 {
+            font-family: 'Poppins', 'Hind Siliguri', sans-serif;
+            font-size: 20px;
+            font-weight: 800;
+            color: var(--dark);
+            text-transform: uppercase;
+        }
+        .auth-brand p { font-size: 13px; color: var(--muted); }
+        .auth-tabs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            background: #f1f5f9;
+            padding: 4px;
+            border-radius: 12px;
+            margin-bottom: 16px;
+        }
+        .auth-tab {
+            border: none;
+            background: transparent;
+            padding: 9px;
+            border-radius: 9px;
+            font-weight: 700;
+            font-size: 14px;
+            color: var(--muted);
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .auth-tab.active { background: var(--primary); color: #fff; box-shadow: 0 3px 10px rgba(79, 70, 229, 0.3); }
+
+        .fee-banner {
+            background: linear-gradient(135deg, #fff7ed, #ffedd5);
+            border: 1.5px solid #fdba74;
+            border-radius: 12px;
+            padding: 12px;
+            margin-bottom: 14px;
+            font-size: 13px;
+            color: #9a3412;
+            line-height: 1.55;
+        }
+        .fee-banner strong { color: #7c2d12; }
+        .ref-locked-pill {
+            background: #dcfce7;
+            color: #166534;
+            border: 1px solid #86efac;
+            padding: 7px 11px;
+            border-radius: 9px;
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            display: none;
+        }
+
+        .kyc-upload-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+        .kyc-box {
+            border: 1.5px dashed #94a3b8;
+            border-radius: 11px;
+            padding: 10px 8px;
+            text-align: center;
+            cursor: pointer;
+            background: #f8fafc;
+            position: relative;
+            overflow: hidden;
+            min-height: 96px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            font-size: 12px;
+            color: var(--muted);
+            font-weight: 600;
+        }
+        .kyc-box.uploaded { border-color: var(--success); background: #f0fdf4; color: #166534; }
+        .kyc-box img { width: 100%; height: 74px; object-fit: cover; border-radius: 7px; }
+
+        /* Pending / Blocked Screen */
+        .status-screen {
+            min-height: 100vh;
+            background: linear-gradient(145deg, #0f172a, #1e293b);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .status-card {
+            background: #fff;
+            width: 100%;
+            max-width: 430px;
+            border-radius: 20px;
+            padding: 28px 22px;
+            text-align: center;
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
+        }
+        .status-icon-circle {
+            width: 72px;
+            height: 72px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            margin-bottom: 14px;
+        }
+
+        /* Main App Header */
+        #appShell { display: none; }
+        .update-bar {
+            background: #059669;
+            color: #fff;
+            font-size: 13px;
+            font-weight: 600;
+            padding: 8px 14px;
+            display: none;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .update-bar button {
+            background: #fff;
+            color: #065f46;
+            border: none;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 12px;
+            cursor: pointer;
+        }
+        .topbar {
+            background: var(--dark);
+            color: #fff;
+            position: sticky;
+            top: 0;
+            z-index: 140;
+            padding: 11px 14px;
+            box-shadow: 0 3px 14px rgba(15, 23, 42, 0.18);
+        }
+        .topbar-inner {
+            max-width: 1150px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+        }
+        .brand-mini { display: flex; align-items: center; gap: 10px; min-width: 0; }
+        .brand-mini img {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid #818cf8;
+            background: #fff;
+            flex-shrink: 0;
+        }
+        .brand-mini h2 {
+            font-family: 'Poppins', 'Hind Siliguri', sans-serif;
+            font-size: 15px;
+            font-weight: 800;
+            text-transform: uppercase;
+            line-height: 1.15;
+            white-space: nowrap;
+        }
+        .brand-mini small { font-size: 11px; color: #a5b4fc; display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 175px; }
+        .top-actions { display: flex; align-items: center; gap: 7px; flex-shrink: 0; }
+        .icon-circle-btn {
+            position: relative;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: 1px solid rgba(255,255,255,0.16);
+            background: rgba(255,255,255,0.08);
+            color: #fff;
+            font-size: 15px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .top-badge {
+            position: absolute;
+            top: -4px;
+            right: -4px;
+            background: var(--danger);
+            color: #fff;
+            font-size: 10px;
+            font-weight: 700;
+            min-width: 17px;
+            height: 17px;
+            border-radius: 99px;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 0 4px;
+        }
+
+        /* Container & Views */
+        .container { max-width: 1150px; margin: 14px auto; padding: 0 14px; }
+        .view-sec { display: none; animation: fadeIn 0.2s ease; }
+        .view-sec.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* Hero Wallet Card */
+        .wallet-hero {
+            background: linear-gradient(135deg, #312e81, #4f46e5 55%, #0284c7);
+            color: #fff;
+            border-radius: 18px;
+            padding: 18px;
+            margin-bottom: 14px;
+            box-shadow: 0 10px 24px rgba(79, 70, 229, 0.28);
+        }
+        .wallet-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 14px; }
+        .wallet-balance { font-size: 30px; font-weight: 800; line-height: 1.1; }
+        .verified-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            background: rgba(16, 185, 129, 0.22);
+            border: 1px solid rgba(52, 211, 153, 0.5);
+            color: #a7f3d0;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 20px;
+        }
+        .wallet-mini-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.12);
+            border-radius: 12px;
+            padding: 10px;
+            margin-bottom: 14px;
+        }
+        .w-mini-item small { display: block; font-size: 11px; color: #e0e7ff; }
+        .w-mini-item strong { font-size: 16px; font-weight: 800; }
+        .wallet-cta-row { display: flex; gap: 8px; flex-wrap: wrap; }
+        .wallet-cta-btn {
+            flex: 1;
+            min-width: 110px;
+            background: rgba(255,255,255,0.95);
+            color: var(--primary-dark);
+            border: none;
+            border-radius: 10px;
+            padding: 9px 10px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+        }
+        .wallet-cta-btn.outline { background: rgba(255,255,255,0.16); color: #fff; border: 1px solid rgba(255,255,255,0.3); }
+
+        /* Referral Banner */
+        .ref-card {
+            background: #fff;
+            border: 1.5px solid #c7d2fe;
+            border-radius: var(--radius);
+            padding: 15px;
+            margin-bottom: 14px;
+            box-shadow: var(--shadow);
+        }
+        .ref-code-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            background: var(--primary-soft);
+            border: 1px dashed var(--primary);
+            border-radius: 10px;
+            padding: 9px 12px;
+            margin: 10px 0;
+        }
+        .ref-code-val { font-family: 'Poppins', sans-serif; font-size: 17px; font-weight: 800; color: var(--primary-dark); letter-spacing: 0.8px; }
+
+        /* Cards, Forms & Buttons */
+        .panel-card {
+            background: var(--card);
+            border-radius: var(--radius);
+            padding: 15px;
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
+            margin-bottom: 14px;
+        }
+        .panel-title { font-size: 16px; font-weight: 700; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+
+        .btn {
+            border: none;
+            border-radius: 10px;
+            padding: 10px 14px;
+            font-weight: 700;
+            font-size: 13px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            transition: 0.2s;
+        }
+        .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+        .btn:active:not(:disabled) { transform: scale(0.97); }
+        .btn-primary { background: var(--primary); color: #fff; }
+        .btn-success { background: var(--success); color: #fff; }
+        .btn-warning { background: var(--warning); color: #fff; }
+        .btn-danger { background: var(--danger); color: #fff; }
+        .btn-outline { background: #f8fafc; color: var(--text); border: 1px solid var(--border); }
+        .btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 8px; }
+
+        .form-group { margin-bottom: 11px; }
+        .form-group label { display: block; font-size: 13px; font-weight: 600; color: #334155; margin-bottom: 4px; }
+        .form-control {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            font-size: 14px;
+            outline: none;
+            background: #fff;
+        }
+        .form-control:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.12); }
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+        /* Search & Category Pills */
+        .search-bar {
+            display: flex;
+            background: #fff;
+            border: 1.5px solid var(--border);
+            border-radius: 30px;
+            overflow: hidden;
+            margin-bottom: 10px;
+        }
+        .search-bar input { flex: 1; border: none; padding: 10px 14px; outline: none; font-size: 14px; }
+        .search-bar button { background: var(--primary); color: #fff; border: none; padding: 0 18px; cursor: pointer; }
+        .cat-pills { display: flex; gap: 7px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 10px; scrollbar-width: none; }
+        .cat-pills::-webkit-scrollbar { display: none; }
+        .cat-pill {
+            white-space: nowrap;
+            background: #fff;
+            border: 1px solid var(--border);
+            padding: 7px 13px;
+            border-radius: 22px;
+            font-size: 12px;
+            font-weight: 700;
+            color: #475569;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .cat-pill.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+        /* Reseller Product Cards */
+        .product-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 11px; }
+        @media (min-width: 640px) { .product-grid { grid-template-columns: repeat(auto-fill, minmax(215px, 1fr)); gap: 15px; } }
+        .p-card {
+            background: #fff;
+            border-radius: var(--radius);
+            overflow: hidden;
+            border: 1px solid #e2e8f0;
+            box-shadow: var(--shadow);
+            display: flex;
+            flex-direction: column;
+            cursor: pointer;
+        }
+        .p-img-wrap { position: relative; height: 156px; background: #e2e8f0; overflow: hidden; }
+        .p-img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .p-code-tag {
+            position: absolute;
+            top: 7px;
+            left: 7px;
+            background: rgba(15, 23, 42, 0.8);
+            color: #fff;
+            font-size: 10px;
+            font-weight: 700;
+            padding: 2px 7px;
+            border-radius: 6px;
+        }
+        .p-media-tags {
+            position: absolute;
+            bottom: 7px;
+            right: 7px;
+            display: flex;
+            gap: 4px;
+        }
+        .p-media-tags span {
+            background: rgba(15, 23, 42, 0.78);
+            color: #fff;
+            font-size: 10px;
+            font-weight: 700;
+            padding: 2px 6px;
+            border-radius: 6px;
+        }
+        .p-stock-out {
+            position: absolute;
+            inset: 0;
+            background: rgba(15,23,42,0.58);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .p-info { padding: 10px; flex: 1; display: flex; flex-direction: column; gap: 4px; }
+        .p-name { font-size: 14px; font-weight: 700; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+        .p-price-box {
+            margin-top: auto;
+            background: #f8fafc;
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            padding: 6px 8px;
+        }
+        .p-wholesale { font-size: 15px; font-weight: 800; color: var(--primary); }
+        .p-market { font-size: 11px; color: var(--muted); }
+        .p-profit-hint { font-size: 11px; font-weight: 700; color: #059669; }
+
+        /* Orders, Logs & Referrals */
+        .list-card {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 12px;
+            margin-bottom: 10px;
+        }
+        .status-pill { font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 20px; }
+        .st-Pending { background: #fef3c7; color: #92400e; }
+        .st-Confirmed { background: #dbeafe; color: #1e40af; }
+        .st-Shipped { background: #e0e7ff; color: #3730a3; }
+        .st-Delivered, .st-Paid, .st-approved { background: #dcfce7; color: #166534; }
+        .st-Cancelled, .st-Rejected, .st-blocked { background: #fee2e2; color: #991b1b; }
+
+        /* Bottom Navigation */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(255,255,255,0.97);
+            backdrop-filter: blur(10px);
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: space-around;
+            padding: 7px 4px 9px;
+            z-index: 160;
+            box-shadow: 0 -4px 14px rgba(15,23,42,0.06);
+        }
+        .bnav-btn {
+            background: none;
+            border: none;
+            color: var(--muted);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2px;
+            font-size: 11px;
+            font-weight: 700;
+            cursor: pointer;
+            min-width: 58px;
+        }
+        .bnav-btn i { font-size: 18px; }
+        .bnav-btn.active { color: var(--primary); }
+
+        /* Modals */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.62);
+            backdrop-filter: blur(4px);
+            display: none;
+            justify-content: center;
+            align-items: flex-end;
+            z-index: 1000;
+        }
+        @media (min-width: 640px) { .modal-overlay { align-items: center; padding: 18px; } }
+        .modal-sheet {
+            background: #fff;
+            width: 100%;
+            max-width: 600px;
+            max-height: 92vh;
+            border-radius: 20px 20px 0 0;
+            overflow-y: auto;
+            animation: slideUp 0.22s ease;
+        }
+        @media (min-width: 640px) { .modal-sheet { border-radius: 18px; } }
+        @keyframes slideUp { from { transform: translateY(26px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+        .modal-head {
+            position: sticky;
+            top: 0;
+            background: #fff;
+            padding: 13px 16px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 10;
+        }
+        .modal-head h3 { font-size: 16px; font-weight: 700; display: flex; align-items: center; gap: 7px; }
+        .close-btn { width: 32px; height: 32px; border-radius: 50%; border: none; background: #f1f5f9; font-size: 19px; cursor: pointer; }
+        .modal-body { padding: 15px 16px 22px; }
+
+        /* Product Gallery & Video */
+        .hero-box { position: relative; width: 100%; height: 265px; background: #0f172a; }
+        .hero-box img { width: 100%; height: 100%; object-fit: contain; display: block; }
+        .video-box { width: 100%; height: 265px; background: #000; display: none; align-items: center; justify-content: center; }
+        .video-box iframe { width: 100%; height: 100%; border: none; }
+        .thumb-strip { display: flex; gap: 8px; padding: 9px 14px; background: #f8fafc; border-bottom: 1px solid var(--border); overflow-x: auto; }
+        .thumb-item { width: 54px; height: 54px; border-radius: 8px; overflow: hidden; border: 2px solid transparent; cursor: pointer; flex-shrink: 0; }
+        .thumb-item.active { border-color: var(--primary); }
+        .thumb-item img { width: 100%; height: 100%; object-fit: cover; }
+        .thumb-vid { width: 62px; height: 54px; border-radius: 8px; border: 2px solid var(--danger); background: #fef2f2; color: var(--danger); font-size: 11px; font-weight: 700; display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0; }
+        .thumb-vid.active { background: var(--danger); color: #fff; }
+
+        /* Social Post Kit Box */
+        .post-kit-box {
+            background: #f0fdf4;
+            border: 1.5px solid #86efac;
+            border-radius: 12px;
+            padding: 12px;
+            margin: 12px 0;
+        }
+        .post-kit-box h4 { font-size: 14px; color: #166534; margin-bottom: 8px; display: flex; align-items: center; gap: 6px; }
+        .profit-calc-box {
+            background: linear-gradient(135deg, #ecfdf5, #d1fae5);
+            border: 1.5px solid #34d399;
+            border-radius: 12px;
+            padding: 12px;
+            margin: 10px 0;
+            font-size: 13px;
+        }
+
+        /* Chat UI */
+        .chat-wrap { display: flex; flex-direction: column; height: 66vh; }
+        .chat-msgs { flex: 1; overflow-y: auto; padding: 12px; background: #f8fafc; display: flex; flex-direction: column; gap: 8px; }
+        .msg-b { max-width: 82%; padding: 9px 12px; border-radius: 13px; font-size: 14px; word-break: break-word; }
+        .msg-me { align-self: flex-end; background: var(--primary); color: #fff; border-bottom-right-radius: 4px; }
+        .msg-adm { align-self: flex-start; background: #fff; border: 1px solid var(--border); border-bottom-left-radius: 4px; }
+        .msg-img { max-width: 200px; border-radius: 9px; display: block; margin-bottom: 4px; }
+        .msg-t { font-size: 10px; opacity: 0.72; display: block; text-align: right; margin-top: 3px; }
+        .chat-bar { display: flex; gap: 7px; padding: 10px; border-top: 1px solid var(--border); background: #fff; align-items: center; }
+
+        /* Off-screen Render Areas (ID Card & White-Label Memo) */
+        #offscreenRender { position: fixed; left: -9999px; top: 0; background: #fff; }
+        .id-card-frame {
+            width: 380px;
+            background: linear-gradient(155deg, #0f172a, #312e81 60%, #4f46e5);
+            color: #fff;
+            border-radius: 18px;
+            padding: 22px;
+            text-align: center;
+            font-family: 'Hind Siliguri', sans-serif;
+            border: 3px solid #818cf8;
+        }
+        .id-card-avatar {
+            width: 96px;
+            height: 96px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid #34d399;
+            margin: 10px auto;
+            background: #fff;
+        }
+        .memo-frame {
+            width: 420px;
+            background: #fff;
+            color: #0f172a;
+            padding: 22px;
+            font-family: 'Hind Siliguri', sans-serif;
+        }
+        .memo-inner { border: 2px solid #0f172a; border-radius: 10px; padding: 16px; }
+        .memo-table { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 13px; }
+        .memo-table th, .memo-table td { border-bottom: 1px solid #e2e8f0; padding: 5px 4px; text-align: left; }
+        .memo-table th:last-child, .memo-table td:last-child { text-align: right; }
+
+        /* Toast */
+        .toast-wrap { position: fixed; top: 14px; left: 50%; transform: translateX(-50%); z-index: 3000; width: 90%; max-width: 380px; display: flex; flex-direction: column; gap: 7px; pointer-events: none; }
+        .toast { background: var(--dark); color: #fff; padding: 11px 15px; border-radius: 10px; font-size: 13px; font-weight: 700; display: flex; align-items: center; gap: 8px; box-shadow: 0 8px 20px rgba(0,0,0,0.25); }
+        .toast.success { background: #059669; }
+        .toast.error { background: #dc2626; }
+
+        .empty-box { text-align: center; padding: 36px 14px; color: var(--muted); font-size: 14px; }
+        .empty-box i { font-size: 32px; color: #cbd5e1; display: block; margin-bottom: 8px; }
+    </style>
+</head>
+<body>
+
+    <div class="toast-wrap" id="toastWrap"></div>
+
+    <!-- ================= 1. AUTH SCREEN (LOGIN / KYC REGISTRATION + ৳200 FEE) ================= -->
+    <div class="auth-screen" id="authScreen">
+        <div class="auth-card">
+            <div class="auth-brand">
+                <img id="authLogo" src="https://cdn-icons-png.flaticon.com/512/3144/3144456.png" alt="Logo">
+                <h1>BD UNIQUE BAZAR</h1>
+                <p>অফিশিয়াল রিসেলার পার্টনার পোর্টাল</p>
+            </div>
+
+            <div class="auth-tabs">
+                <button class="auth-tab active" id="tabLoginBtn" onclick="switchAuthTab('login')">লগইন করুন</button>
+                <button class="auth-tab" id="tabRegBtn" onclick="switchAuthTab('register')">নতুন রিসেলার নিবন্ধন</button>
+            </div>
+
+            <!-- LOGIN FORM -->
+            <div id="loginFormWrap">
+                <div class="form-group">
+                    <label>১১ ডিজিটের মোবাইল নম্বর *</label>
+                    <input type="tel" id="loginMobile" class="form-control" maxlength="11" placeholder="017XXXXXXXX">
+                </div>
+                <div class="form-group">
+                    <label>পাসওয়ার্ড *</label>
+                    <input type="password" id="loginPass" class="form-control" placeholder="আপনার পাসওয়ার্ড লিখুন">
+                </div>
+                <button class="btn btn-primary" id="loginBtn" style="width:100%; padding:12px; font-size:15px;" onclick="handleResellerLogin()">
+                    <i class="fas fa-right-to-bracket"></i> রিসেলার প্যানেলে প্রবেশ করুন
+                </button>
+            </div>
+
+            <!-- REGISTRATION + KYC + ৳200 FEE FORM -->
+            <div id="registerFormWrap" style="display:none;">
+                <div class="ref-locked-pill" id="refLockedPill"></div>
+
+                <div class="fee-banner" id="regFeeBanner">
+                    <strong><i class="fas fa-circle-info"></i> রিসেলার নিবন্ধন নিয়মাবলি:</strong><br>
+                    • নিবন্ধনের জন্য আপনার সঠিক <strong>ভোটার আইডি (NID)</strong> বা <strong>জন্মনিবন্ধন</strong> ও ছবি দিতে হবে।<br>
+                    • এককালীন রেজিস্ট্রেশন ফি <strong>৳<span id="regFeeDisplay">200</span></strong> নিচের বিকাশ/নগদে Send Money করে TrxID দিন।<br>
+                    • প্রতিটি সফল রেফারে আপনার ওয়ালেটে অটোমেটিক <strong>৳<span id="refBonusDisplay">70</span> বোনাস</strong> জমা হবে!
+                </div>
+
+                <div class="grid-2">
+                    <div class="form-group">
+                        <label>আপনার পূর্ণ নাম *</label>
+                        <input type="text" id="rName" class="form-control" placeholder="আইডি অনুযায়ী নাম">
+                    </div>
+                    <div class="form-group">
+                        <label>মোবাইল নম্বর (১১ ডিজিট) *</label>
+                        <input type="tel" id="rMobile" class="form-control" maxlength="11" placeholder="017XXXXXXXX">
+                    </div>
+                </div>
+
+                <div class="grid-2">
+                    <div class="form-group">
+                        <label>আপনার অনলাইন শপের নাম *</label>
+                        <input type="text" id="rShopName" class="form-control" placeholder="যেমন: নূর ফ্যাশন হাউস">
+                    </div>
+                    <div class="form-group">
+                        <label>পাসওয়ার্ড (কমপক্ষে ৪ অক্ষর) *</label>
+                        <input type="password" id="rPass" class="form-control" placeholder="গোপন পাসওয়ার্ড">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>বর্তমান ও স্থায়ী ঠিকানা (গ্রাম/এলাকা) *</label>
+                    <input type="text" id="rVillage" class="form-control" placeholder="গ্রাম / বাড়ি / রোড">
+                </div>
+                <div class="grid-2">
+                    <div class="form-group">
+                        <label>থানা / উপজেলা *</label>
+                        <input type="text" id="rThana" class="form-control" placeholder="থানা/উপজেলা">
+                    </div>
+                    <div class="form-group">
+                        <label>জেলা *</label>
+                        <input type="text" id="rDistrict" class="form-control" placeholder="জেলার নাম">
+                    </div>
+                </div>
+
+                <div class="grid-2">
+                    <div class="form-group">
+                        <label>টাকা তোলার মাধ্যম *</label>
+                        <select id="rPayMethod" class="form-control">
+                            <option value="bKash">বিকাশ (Personal)</option>
+                            <option value="Nagad">নগদ (Personal)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>বিকাশ / নগদ নম্বর *</label>
+                        <input type="tel" id="rPayAccount" class="form-control" maxlength="11" placeholder="017XXXXXXXX">
+                    </div>
+                </div>
+
+                <!-- KYC Section -->
+                <div style="border-top:1px dashed #cbd5e1; margin:12px 0; padding-top:10px;">
+                    <div style="font-weight:700; font-size:14px; color:var(--primary-dark); margin-bottom:8px;">
+                        <i class="fas fa-id-card"></i> পরিচয়পত্র ভেরিফিকেশন (KYC)
+                    </div>
+                    <div class="grid-2">
+                        <div class="form-group">
+                            <label>ডকুমেন্টের ধরন *</label>
+                            <select id="rIdType" class="form-control" onchange="toggleIdBackBox()">
+                                <option value="NID">ভোটার আইডি (NID)</option>
+                                <option value="BirthCert">জন্মনিবন্ধন সনদ</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>আইডি / জন্মনিবন্ধন নম্বর *</label>
+                            <input type="text" id="rIdNumber" class="form-control" placeholder="সঠিক নম্বর লিখুন">
+                        </div>
+                    </div>
+
+                    <div class="kyc-upload-grid">
+                        <label class="kyc-box" id="kycFrontBox">
+                            <i class="fas fa-id-card-clip" style="font-size:20px;"></i>
+                            <span id="kycFrontLabel">NID সামনের ছবি *</span>
+                            <input type="file" accept="image/*" style="display:none;" onchange="handleKycUpload(this, 'front')">
+                        </label>
+                        <label class="kyc-box" id="kycBackBox">
+                            <i class="fas fa-id-card" style="font-size:20px;"></i>
+                            <span>NID পেছনের ছবি *</span>
+                            <input type="file" accept="image/*" style="display:none;" onchange="handleKycUpload(this, 'back')">
+                        </label>
+                    </div>
+                    <label class="kyc-box" id="kycPhotoBox" style="width:100%; margin-bottom:10px;">
+                        <i class="fas fa-user-check" style="font-size:20px;"></i>
+                        <span>আপনার নিজের পরিষ্কার ছবি / সেলফি আপলোড করুন *</span>
+                        <input type="file" accept="image/*" style="display:none;" onchange="handleKycUpload(this, 'selfie')">
+                    </label>
+                </div>
+
+                <!-- Referral Code -->
+                <div class="form-group">
+                    <label>রেফার কোড (যদি কেউ আপনাকে রেফার করে থাকে — ঐচ্ছিক)</label>
+                    <input type="text" id="rRefCodeInput" class="form-control" placeholder="যেমন: BUBR-1024">
+                </div>
+
+                <!-- ৳200 Registration Fee Payment -->
+                <div style="background:#f8fafc; border:1.5px solid #cbd5e1; border-radius:12px; padding:12px; margin-bottom:12px;">
+                    <div style="font-weight:700; font-size:14px; color:#b45309; margin-bottom:6px;">
+                        <i class="fas fa-money-bill-wave"></i> রেজিস্ট্রেশন ফি (৳<span id="regFeeDisplay2">200</span>) পেমেন্ট তথ্য
+                    </div>
+                    <div id="adminPayNumbersBox" style="font-size:12px; margin-bottom:9px; line-height:1.6;"></div>
+                    <div class="grid-2">
+                        <div class="form-group">
+                            <label>পেমেন্ট মাধ্যম *</label>
+                            <select id="rFeeMethod" class="form-control">
+                                <option value="bKash">বিকাশ</option>
+                                <option value="Nagad">নগদ</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>যে নম্বর থেকে পাঠিয়েছেন *</label>
+                            <input type="tel" id="rFeeSender" class="form-control" maxlength="11" placeholder="017XXXXXXXX">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>ট্রানজেকশন আইডি (TrxID) *</label>
+                        <input type="text" id="rFeeTrxId" class="form-control" placeholder="যেমন: 9H7K2LMN1P">
+                    </div>
+                    <label class="kyc-box" id="kycPayProofBox" style="width:100%; min-height:60px;">
+                        <i class="fas fa-receipt"></i>
+                        <span>পেমেন্ট স্ক্রিনশট (ঐচ্ছিক)</span>
+                        <input type="file" accept="image/*" style="display:none;" onchange="handleKycUpload(this, 'payment')">
+                    </label>
+                </div>
+
+                <button class="btn btn-success" id="regSubmitBtn" style="width:100%; padding:13px; font-size:15px;" onclick="handleResellerRegister()">
+                    <i class="fas fa-paper-plane"></i> নিবন্ধন ও ভেরিফিকেশন আবেদন জমা দিন
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= 2. PENDING / BLOCKED STATUS SCREEN ================= -->
+    <div class="status-screen" id="statusScreen">
+        <div class="status-card">
+            <div class="status-icon-circle" id="statusIconCircle" style="background:#fef3c7; color:#d97706;">
+                <i class="fas fa-hourglass-half"></i>
+            </div>
+            <h2 id="statusTitle" style="margin-bottom:8px;">ভেরিফিকেশন প্রক্রিয়াধীন</h2>
+            <p id="statusDesc" style="font-size:14px; color:var(--muted); line-height:1.6; margin-bottom:16px;"></p>
+            <div id="statusMetaBox" style="background:#f8fafc; border:1px solid var(--border); border-radius:11px; padding:11px; font-size:13px; text-align:left; margin-bottom:16px;"></div>
+            <div style="display:flex; gap:8px;">
+                <button class="btn btn-primary" style="flex:1;" onclick="recheckApprovalStatus()"><i class="fas fa-rotate"></i> স্ট্যাটাস চেক</button>
+                <button class="btn btn-outline" style="flex:1;" onclick="openChatModal()"><i class="fas fa-headset"></i> অ্যাডমিন চ্যাট</button>
+            </div>
+            <button class="btn btn-danger btn-sm" style="width:100%; margin-top:10px;" onclick="logoutReseller()"><i class="fas fa-sign-out-alt"></i> লগআউট</button>
+        </div>
+    </div>
+
+    <!-- ================= 3. APPROVED RESELLER APP SHELL ================= -->
+    <div id="appShell">
+        <div class="update-bar" id="updateBar">
+            <span><i class="fas fa-rotate"></i> রিসেলার অ্যাপের নতুন আপডেট এসেছে!</span>
+            <button onclick="applyVersionUpdate()">আপডেট নিন</button>
+        </div>
+
+        <header class="topbar">
+            <div class="topbar-inner">
+                <div class="brand-mini">
+                    <img id="topShopLogo" src="https://cdn-icons-png.flaticon.com/512/3144/3144456.png" alt="Logo">
+                    <div>
+                        <h2>RESELLER HUB</h2>
+                        <small id="topResellerShopName">BD UNIQUE BAZAR</small>
+                    </div>
+                </div>
+                <div class="top-actions">
+                    <button class="icon-circle-btn" onclick="manualRefresh()" title="রিফ্রেশ"><i class="fas fa-arrows-rotate" id="refreshIcon"></i></button>
+                    <button class="icon-circle-btn" onclick="openNotificationsModal()" title="নোটিফিকেশন">
+                        <i class="fas fa-bell"></i>
+                        <span class="top-badge" id="notifBadge">0</span>
+                    </button>
+                    <button class="icon-circle-btn" onclick="openChatModal()" title="অ্যাডমিন সাপোর্ট"><i class="fas fa-headset"></i></button>
+                </div>
+            </div>
+        </header>
+
+        <main class="container">
+
+            <!-- VIEW 1: DASHBOARD -->
+            <section class="view-sec active" id="view-dashboard">
+                <div class="wallet-hero">
+                    <div class="wallet-top">
+                        <div>
+                            <div style="font-size:12px; color:#e0e7ff;">উত্তোলনযোগ্য ওয়ালেট ব্যালেন্স</div>
+                            <div class="wallet-balance" id="dashWalletBalance">৳0</div>
+                        </div>
+                        <span class="verified-chip"><i class="fas fa-badge-check"></i> ভেরিফাইড</span>
+                    </div>
+
+                    <div class="wallet-mini-grid">
+                        <div class="w-mini-item">
+                            <small>পেন্ডিং লাভ</small>
+                            <strong id="dashPendingProfit">৳0</strong>
+                        </div>
+                        <div class="w-mini-item">
+                            <small>মোট আয়</small>
+                            <strong id="dashTotalEarned">৳0</strong>
+                        </div>
+                        <div class="w-mini-item">
+                            <small>সফল রেফার</small>
+                            <strong id="dashTotalRefs">0 জন</strong>
+                        </div>
+                    </div>
+
+                    <div class="wallet-cta-row">
+                        <button class="wallet-cta-btn" onclick="switchView('wallet')"><i class="fas fa-money-bill-transfer"></i> টাকা তুলুন</button>
+                        <button class="wallet-cta-btn outline" onclick="downloadVerifiedIdCard()"><i class="fas fa-id-card"></i> আইডি কার্ড</button>
+                        <button class="wallet-cta-btn outline" onclick="switchView('products')"><i class="fas fa-bag-shopping"></i> পণ্য দেখুন</button>
+                    </div>
+                </div>
+
+                <!-- ৳70 Referral Card -->
+                <div class="ref-card">
+                    <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+                        <h3 style="font-size:16px; color:var(--primary-dark);"><i class="fas fa-gift"></i> রেফার করে প্রতি জনে ৳<span id="dashRefBonusAmt">70</span> আয় করুন!</h3>
+                    </div>
+                    <p style="font-size:13px; color:var(--muted); margin-top:4px;">
+                        আপনার নিচের রেফার কোড বা লিংক দিয়ে নতুন কেউ রিসেলার হিসেবে নিবন্ধন ও অ্যাপ্রুভ হলেই আপনার ওয়ালেটে অটোমেটিক ৳৭০ জমা হবে।
+                    </p>
+                    <div class="ref-code-row">
+                        <div>
+                            <small style="display:block; font-size:11px; color:var(--muted);">আপনার রেফার কোড</small>
+                            <span class="ref-code-val" id="myRefCodeText">BUBR-0000</span>
+                        </div>
+                        <div style="display:flex; gap:6px;">
+                            <button class="btn btn-outline btn-sm" onclick="copyMyRefCode()"><i class="fas fa-copy"></i> কোড</button>
+                            <button class="btn btn-primary btn-sm" onclick="shareMyRefLink()"><i class="fas fa-share-nodes"></i> লিংক শেয়ার</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Reseller Guide Card -->
+                <div class="panel-card">
+                    <div class="panel-title">
+                        <span><i class="fas fa-graduation-cap" style="color:var(--primary);"></i> কীভাবে বিক্রি ও আয় করবেন?</span>
+                    </div>
+                    <div style="font-size:13px; color:#475569; line-height:1.7;">
+                        ১. <strong>পণ্য</strong> ট্যাব থেকে যেকোনো পণ্য বেছে নিন এবং <strong>"ছবি ডাউনলোড"</strong> ও <strong>"ক্লিন বিবরণ কপি"</strong> বাটনে ট্যাপ করুন।<br>
+                        ২. ফেসবুক পেজ, গ্রুপ, মার্কেটপ্লেস বা হোয়াটসঅ্যাপে নিজের লাভ যোগ করে দাম লিখে পোস্ট করুন।<br>
+                        ৩. কাস্টমার অর্ডার করলে সেই পণ্যে ঢুকে <strong>"কাস্টমারের নামে অর্ডার দিন"</strong> ফর্মে তার ঠিকানা ও আপনার বিক্রয়মূল্য বসিয়ে সাবমিট করুন।<br>
+                        ৪. অর্ডার <strong>Delivered</strong> হলেই আপনার লাভের টাকা অটোমেটিক ওয়ালেটে জমা হবে এবং মেমোতে আপনার শপের নামই থাকবে!
+                    </div>
+                </div>
+            </section>
+
+            <!-- VIEW 2: PRODUCTS CATALOG -->
+            <section class="view-sec" id="view-products">
+                <div class="search-bar">
+                    <input type="text" id="prodSearchInput" placeholder="পণ্যের নাম বা কোড (BUB-1001) খুঁজুন..." oninput="renderResellerProducts()">
+                    <button onclick="renderResellerProducts()"><i class="fas fa-search"></i></button>
+                </div>
+                <div class="cat-pills" id="resellerCatPills"></div>
+                <div class="product-grid" id="resellerProductGrid"></div>
+            </section>
+
+            <!-- VIEW 3: MY RESELLER ORDERS -->
+            <section class="view-sec" id="view-orders">
+                <div class="panel-card">
+                    <div class="panel-title">
+                        <span><i class="fas fa-box-open" style="color:var(--primary);"></i> আমার কাস্টমার অর্ডারসমূহ</span>
+                        <span id="ordersCountBadge" style="font-size:12px; color:var(--muted);">০টি</span>
+                    </div>
+                    <div class="cat-pills" id="orderStatusFilter">
+                        <button class="cat-pill active" onclick="setOrderFilter('all', this)">সব</button>
+                        <button class="cat-pill" onclick="setOrderFilter('Pending', this)">Pending</button>
+                        <button class="cat-pill" onclick="setOrderFilter('Confirmed', this)">Confirmed</button>
+                        <button class="cat-pill" onclick="setOrderFilter('Shipped', this)">Shipped</button>
+                        <button class="cat-pill" onclick="setOrderFilter('Delivered', this)">Delivered</button>
+                        <button class="cat-pill" onclick="setOrderFilter('Cancelled', this)">Cancelled</button>
+                    </div>
+                    <div id="resellerOrdersList"></div>
+                </div>
+            </section>
+
+            <!-- VIEW 4: WALLET, WITHDRAW & REFERRALS -->
+            <section class="view-sec" id="view-wallet">
+                <div class="panel-card">
+                    <div class="panel-title">
+                        <span><i class="fas fa-wallet" style="color:var(--success);"></i> টাকা উত্তোলন (Withdraw)</span>
+                        <strong style="color:var(--primary);" id="walletAvailLabel">ব্যালেন্স: ৳0</strong>
+                    </div>
+                    <p style="font-size:12px; color:var(--muted); margin-bottom:10px;">
+                        সর্বনিম্ন <strong>৳<span id="minWithdrawLabel">200</span></strong> হলেই বিকাশ বা নগদে টাকা তুলতে পারবেন।
+                    </p>
+                    <div class="grid-2">
+                        <div class="form-group">
+                            <label>মাধ্যম</label>
+                            <select id="wdMethod" class="form-control">
+                                <option value="bKash">বিকাশ</option>
+                                <option value="Nagad">নগদ</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>টাকার পরিমাণ (৳) *</label>
+                            <input type="number" id="wdAmount" class="form-control" placeholder="যেমন: 300">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>বিকাশ / নগদ নম্বর *</label>
+                        <input type="tel" id="wdAccount" class="form-control" maxlength="11" placeholder="017XXXXXXXX">
+                    </div>
+                    <button class="btn btn-success" id="wdSubmitBtn" style="width:100%;" onclick="submitWithdrawRequest()">
+                        <i class="fas fa-paper-plane"></i> উইথড্র রিকোয়েস্ট পাঠান
+                    </button>
+                </div>
+
+                <!-- Withdraw History -->
+                <div class="panel-card">
+                    <div class="panel-title"><span><i class="fas fa-clock-rotate-left"></i> উইথড্র হিস্ট্রি</span></div>
+                    <div id="withdrawHistoryList"></div>
+                </div>
+
+                <!-- My Referrals List -->
+                <div class="panel-card">
+                    <div class="panel-title"><span><i class="fas fa-users" style="color:var(--primary);"></i> আমার রেফার তালিকা</span></div>
+                    <div id="myReferralsList"></div>
+                </div>
+
+                <!-- Wallet Passbook -->
+                <div class="panel-card">
+                    <div class="panel-title"><span><i class="fas fa-book"></i> ওয়ালেট পাসবুক (আয়-ব্যয় বিবরণী)</span></div>
+                    <div id="walletPassbookList"></div>
+                </div>
+            </section>
+
+            <!-- VIEW 5: PROFILE & SETTINGS -->
+            <section class="view-sec" id="view-profile">
+                <div class="panel-card">
+                    <div class="panel-title">
+                        <span><i class="fas fa-id-badge" style="color:var(--primary);"></i> রিসেলার প্রোফাইল</span>
+                        <button class="btn btn-primary btn-sm" onclick="downloadVerifiedIdCard()"><i class="fas fa-id-card"></i> আইডি কার্ড</button>
+                    </div>
+                    <div style="display:flex; align-items:center; gap:12px; margin-bottom:14px;">
+                        <img id="profAvatar" src="https://cdn-icons-png.flaticon.com/512/149/149071.png" style="width:60px; height:60px; border-radius:50%; object-fit:cover; border:2px solid var(--primary);">
+                        <div>
+                            <strong id="profNameHeader" style="font-size:16px;"></strong>
+                            <div id="profRefHeader" style="font-size:12px; color:var(--primary); font-weight:700;"></div>
+                            <div id="profKycHeader" style="font-size:12px; color:#059669; font-weight:600;"></div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>আমার শপের নাম (কাস্টমার মেমোতে দেখাবে)</label>
+                        <input type="text" id="profShopName" class="form-control">
+                    </div>
+                    <div class="grid-2">
+                        <div class="form-group">
+                            <label>পেমেন্ট মাধ্যম</label>
+                            <select id="profPayMethod" class="form-control">
+                                <option value="bKash">বিকাশ</option>
+                                <option value="Nagad">নগদ</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>পেমেন্ট নম্বর</label>
+                            <input type="tel" id="profPayAccount" class="form-control" maxlength="11">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>ঠিকানা (গ্রাম/এলাকা)</label>
+                        <input type="text" id="profVillage" class="form-control">
+                    </div>
+                    <div class="grid-2">
+                        <div class="form-group">
+                            <label>থানা</label>
+                            <input type="text" id="profThana" class="form-control">
+                        </div>
+                        <div class="form-group">
+                            <label>জেলা</label>
+                            <input type="text" id="profDistrict" class="form-control">
+                        </div>
+                    </div>
+                    <button class="btn btn-primary" style="width:100%; margin-bottom:10px;" onclick="updateResellerProfile()">
+                        <i class="fas fa-save"></i> প্রোফাইল আপডেট করুন
+                    </button>
+                    <button class="btn btn-danger" style="width:100%;" onclick="logoutReseller()">
+                        <i class="fas fa-sign-out-alt"></i> লগআউট করুন
+                    </button>
+                </div>
+                <div style="text-align:center; font-size:11px; color:#94a3b8;" id="versionFoot">BD UNIQUE BAZAR RESELLER • v2.0.0</div>
+            </section>
+        </main>
+
+        <!-- Bottom Navigation -->
+        <nav class="bottom-nav">
+            <button class="bnav-btn active" data-v="dashboard" onclick="switchView('dashboard')"><i class="fas fa-house"></i><span>ড্যাশবোর্ড</span></button>
+            <button class="bnav-btn" data-v="products" onclick="switchView('products')"><i class="fas fa-bag-shopping"></i><span>পণ্য</span></button>
+            <button class="bnav-btn" data-v="orders" onclick="switchView('orders')"><i class="fas fa-box"></i><span>অর্ডার</span></button>
+            <button class="bnav-btn" data-v="wallet" onclick="switchView('wallet')"><i class="fas fa-wallet"></i><span>ওয়ালেট</span></button>
+            <button class="bnav-btn" data-v="profile" onclick="switchView('profile')"><i class="fas fa-user"></i><span>প্রোফাইল</span></button>
+        </nav>
+    </div>
+
+    <!-- ================= MODALS ================= -->
+
+    <!-- 1. Product Details + Social Media Post Kit Modal -->
+    <div class="modal-overlay" id="prodModal">
+        <div class="modal-sheet">
+            <div class="modal-head">
+                <h3 id="pmCodeTitle"><i class="fas fa-box"></i> পণ্যের বিস্তারিত</h3>
+                <button class="close-btn" onclick="closeProdModal()">&times;</button>
+            </div>
+            <div class="hero-box" id="pmHeroBox">
+                <img id="pmMainImg" src="" alt="">
+            </div>
+            <div class="video-box" id="pmVideoBox"></div>
+            <div class="thumb-strip" id="pmThumbStrip" style="display:none;"></div>
+
+            <div class="modal-body">
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:5px;">
+                    <span id="pmCat" style="font-size:12px; color:var(--primary); font-weight:700;"></span>
+                    <span id="pmStock" style="font-size:12px; font-weight:700; padding:2px 9px; border-radius:20px; background:#dcfce7; color:#166534;"></span>
+                </div>
+                <h2 id="pmName" style="font-size:19px; margin-bottom:8px;"></h2>
+
+                <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center; background:#eff6ff; border:1px solid #bfdbfe; padding:10px 12px; border-radius:11px; margin-bottom:10px;">
+                    <div>
+                        <small style="display:block; font-size:11px; color:var(--muted);">রিসেলার / পাইকারি দাম</small>
+                        <strong id="pmWholesale" style="font-size:21px; color:var(--primary);">৳0</strong>
+                    </div>
+                    <div style="border-left:1px solid #cbd5e1; padding-left:10px;">
+                        <small style="display:block; font-size:11px; color:var(--muted);">সম্ভাব্য বিক্রয়মূল্য</small>
+                        <strong id="pmMarket" style="font-size:16px; color:#334155;">৳0</strong>
+                    </div>
+                </div>
+
+                <!-- Social Media Post Kit -->
+                <div class="post-kit-box">
+                    <h4><i class="fas fa-bullhorn"></i> সোশ্যাল মিডিয়া পোস্ট কিট (১-ক্লিকে শেয়ার করুন)</h4>
+                    <p style="font-size:12px; color:#166534; margin-bottom:9px;">
+                        কপি করা বিবরণে কোনো পাইকারি দাম বা আমাদের শপের নাম থাকবে না—সরাসরি ফেসবুক/হোয়াটসঅ্যাপে নিজের দাম বসিয়ে পোস্ট করুন!
+                    </p>
+                    <div style="display:grid; grid-template-columns:1fr 1fr; gap:7px;">
+                        <button class="btn btn-success btn-sm" onclick="copyCleanProductPost()"><i class="fas fa-copy"></i> ক্লিন বিবরণ কপি</button>
+                        <button class="btn btn-primary btn-sm" onclick="downloadAllProductPhotos()"><i class="fas fa-download"></i> সব ছবি ডাউনলোড</button>
+                    </div>
+                </div>
+
+                <p id="pmDesc" style="font-size:13px; color:#475569; line-height:1.65; white-space:pre-line; margin-bottom:14px;"></p>
+
+                <div style="display:grid; grid-template-columns:1fr auto; gap:8px;">
+                    <button class="btn btn-primary" id="pmOrderBtn" style="padding:12px; font-size:15px;" onclick="openResellerOrderModal()">
+                        <i class="fas fa-cart-plus"></i> কাস্টমারের নামে অর্ডার দিন
+                    </button>
+                    <button class="btn btn-outline" onclick="chatAboutProduct()" title="অ্যাডমিনকে জিজ্ঞাসা করুন">
+                        <i class="fas fa-comment-dots"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. Reseller Order Placement Modal (Margin Calculator + Customer Address) -->
+    <div class="modal-overlay" id="orderFormModal">
+        <div class="modal-sheet">
+            <div class="modal-head">
+                <h3><i class="fas fa-truck-fast"></i> কাস্টমারের নামে অর্ডার সাবমিট</h3>
+                <button class="close-btn" onclick="closeModal('orderFormModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div id="ofProductHeader" style="background:#f8fafc; border:1px solid var(--border); padding:10px; border-radius:10px; margin-bottom:12px; font-size:13px;"></div>
+
+                <div class="grid-2">
+                    <div class="form-group">
+                        <label>পরিমাণ (পিস) *</label>
+                        <input type="number" id="ofQty" class="form-control" value="1" min="1" oninput="recalcOrderProfit()">
+                    </div>
+                    <div class="form-group">
+                        <label>আপনার বিক্রয়মূল্য (প্রতি পিস ৳) *</label>
+                        <input type="number" id="ofSellPrice" class="form-control" oninput="recalcOrderProfit()">
+                    </div>
+                </div>
+
+                <!-- Live Profit Calculation -->
+                <div class="profit-calc-box" id="ofProfitBox"></div>
+
+                <h4 style="font-size:14px; margin:12px 0 8px; color:var(--dark);">কাস্টমারের ডেলিভারি তথ্য</h4>
+                <div class="grid-2">
+                    <div class="form-group">
+                        <label>কাস্টমারের নাম *</label>
+                        <input type="text" id="ofCustName" class="form-control" placeholder="পূর্ণ নাম">
+                    </div>
+                    <div class="form-group">
+                        <label>কাস্টমারের মোবাইল (১১ ডিজিট) *</label>
+                        <input type="tel" id="ofCustMobile" class="form-control" maxlength="11" placeholder="017XXXXXXXX">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>গ্রাম / বাড়ি / রোড *</label>
+                    <input type="text" id="ofVillage" class="form-control" placeholder="পূর্ণ ঠিকানা">
+                </div>
+                <div class="grid-2">
+                    <div class="form-group">
+                        <label>থানা / উপজেলা *</label>
+                        <input type="text" id="ofThana" class="form-control">
+                    </div>
+                    <div class="form-group">
+                        <label>জেলা *</label>
+                        <input type="text" id="ofDistrict" class="form-control">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>ডেলিভারি চার্জ / পেমেন্ট ধরন</label>
+                    <select id="ofPayMethod" class="form-control" onchange="toggleOrderTrxField()">
+                        <option value="COD">ক্যাশ অন ডেলিভারি (সম্পূর্ণ টাকা কাস্টমার দিবে)</option>
+                        <option value="bKash_Advance">ডেলিভারি চার্জ অ্যাডভান্স (বিকাশ)</option>
+                        <option value="Nagad_Advance">ডেলিভারি চার্জ অ্যাডভান্স (নগদ)</option>
+                        <option value="Wallet_Delivery">ডেলিভারি চার্জ আমার ওয়ালেট থেকে কাটুন</option>
+                    </select>
+                </div>
+                <div class="form-group" id="ofTrxWrap" style="display:none;">
+                    <label>অ্যাডভান্স পেমেন্ট TrxID *</label>
+                    <input type="text" id="ofTrxId" class="form-control" placeholder="TrxID লিখুন">
+                </div>
+                <div class="form-group">
+                    <label>বিশেষ নোট (কালার/সাইজ বা নির্দেশনা — ঐচ্ছিক)</label>
+                    <input type="text" id="ofNote" class="form-control" placeholder="যেমন: কালো রঙ, L সাইজ">
+                </div>
+
+                <button class="btn btn-success" id="ofSubmitBtn" style="width:100%; padding:13px; font-size:15px;" onclick="submitResellerOrder()">
+                    <i class="fas fa-check-circle"></i> অর্ডার কনফার্ম করুন
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 3. Notifications Modal -->
+    <div class="modal-overlay" id="notifModal">
+        <div class="modal-sheet">
+            <div class="modal-head">
+                <h3><i class="fas fa-bell" style="color:var(--warning);"></i> নোটিফিকেশন</h3>
+                <button class="close-btn" onclick="closeModal('notifModal')">&times;</button>
+            </div>
+            <div class="modal-body" id="notifListBody"></div>
+        </div>
+    </div>
+
+    <!-- 4. On-Demand Support Chat Modal -->
+    <div class="modal-overlay" id="chatModal">
+        <div class="modal-sheet" style="overflow:hidden;">
+            <div class="modal-head">
+                <h3><i class="fas fa-headset" style="color:var(--primary);"></i> অ্যাডমিন লাইভ সাপোর্ট</h3>
+                <button class="close-btn" onclick="closeChatModal()">&times;</button>
+            </div>
+            <div class="chat-wrap">
+                <div class="chat-msgs" id="chatMsgsBox"></div>
+                <div class="chat-bar">
+                    <label class="btn btn-outline btn-sm" style="height:40px; cursor:pointer;">
+                        <i class="fas fa-image"></i>
+                        <input type="file" accept="image/*" style="display:none;" onchange="sendResellerChatImg(this)">
+                    </label>
+                    <input type="text" id="chatInput" class="form-control" placeholder="পণ্যের কোড বা প্রশ্ন লিখুন...">
+                    <button class="btn btn-primary" onclick="sendResellerChatMsg()"><i class="fas fa-paper-plane"></i></button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 5. Image Preview & Download Modal (ID Card / White-Label Memo) -->
+    <div class="modal-overlay" id="previewDownloadModal">
+        <div class="modal-sheet" style="max-width:450px;">
+            <div class="modal-head">
+                <h3 id="pdModalTitle"><i class="fas fa-download"></i> প্রিভিউ</h3>
+                <button class="close-btn" onclick="closeModal('previewDownloadModal')">&times;</button>
+            </div>
+            <div class="modal-body" style="text-align:center;">
+                <img id="pdImg" src="" style="width:100%; border-radius:12px; border:1px solid var(--border); margin-bottom:12px;">
+                <button class="btn btn-success" id="pdDownloadBtn" style="width:100%;"><i class="fas fa-download"></i> ছবি (JPG) ডাউনলোড করুন</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Offscreen HTML2Canvas Render Area -->
+    <div id="offscreenRender"></div>
+
+    <!-- ================= RESELLER ENGINE (HIGH-TRAFFIC REST + IMGBB) ================= -->
+    <script>
+        // ============================================================
+        // 1. CONFIG & VERSIONING
+        // ============================================================
+        const APP_VERSION = "2.0.0";
+        const IMGBB_API_KEY = "eddb89bbce58d882cf0a41da7af0d62d";
+
+        // নোট: Singapore সার্ভার হলে DB_URL বদলে:
+        // "https://bd-unique-bazar-default-rtdb.asia-southeast1.firebasedatabase.app"
+        const DB_URL = "https://bd-unique-bazar-default-rtdb.firebaseio.com";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyCBMSVaRP4x6AosZmsnH8MFuuLI94xLbpY",
+            authDomain: "bd-unique-bazar.firebaseapp.com",
+            databaseURL: DB_URL,
+            projectId: "bd-unique-bazar",
+            storageBucket: "bd-unique-bazar.firebasestorage.app",
+            messagingSenderId: "153852663226",
+            appId: "1:153852663226:web:a772d91a7aa2eb1167b983",
+            measurementId: "G-DLN4CFL1NF"
+        };
+
+        if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
+        const fbDb = firebase.database();
+        fbDb.goOffline(); // 0 idle connections for 10,000+ scalability
+
+        // ============================================================
+        // 2. REST API & SMART CACHE HELPERS
+        // ============================================================
+        const CACHE_KEY = 'bdUniqueResellerCatalog_v2';
+        const CACHE_TTL = 3 * 60 * 1000;
+
+        async function restGet(path) {
+            const sep = path.includes('?') ? '&' : '?';
+            const res = await fetch(`${DB_URL}/${path}.json${sep}cb=${Date.now()}`, { cache: 'no-store' });
+            if (!res.ok) throw new Error('GET error ' + res.status);
+            return await res.json();
+        }
+        async function restSet(path, data) {
+            const res = await fetch(`${DB_URL}/${path}.json`, {
+                method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data)
+            });
+            if (!res.ok) throw new Error('PUT error');
+            return await res.json();
+        }
+        async function restUpdate(path, data) {
+            const res = await fetch(`${DB_URL}/${path}.json`, {
+                method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data)
+            });
+            if (!res.ok) throw new Error('PATCH error');
+            return await res.json();
+        }
+        async function restPush(path, data) {
+            const res = await fetch(`${DB_URL}/${path}.json`, {
+                method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data)
+            });
+            if (!res.ok) throw new Error('POST error');
+            return await res.json();
+        }
+
+        // ============================================================
+        // 3. IMGBB UPLOADER (KYC, Selfie, Payment Proof & Chat)
+        // ============================================================
+        function compressRawBase64(file, maxWidth = 1000, quality = 0.8) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    const img = new Image();
+                    img.onload = () => {
+                        const c = document.createElement('canvas');
+                        let w = img.width, h = img.height;
+                        if (w > maxWidth) { h = Math.round((h * maxWidth) / w); w = maxWidth; }
+                        c.width = w; c.height = h;
+                        c.getContext('2d').drawImage(img, 0, 0, w, h);
+                        resolve(c.toDataURL('image/jpeg', quality).split(',')[1]);
+                    };
+                    img.onerror = reject;
+                    img.src = e.target.result;
+                };
+                reader.onerror = reject;
+                reader.readAsDataURL(file);
+            });
+        }
+
+        async function uploadToImgBB(file, maxWidth = 1000) {
+            const b64 = await compressRawBase64(file, maxWidth, 0.8);
+            const fd = new FormData();
+            fd.append('image', b64);
+            const res = await fetch(`https://api.imgbb.com/1/upload?key=${IMGBB_API_KEY}`, { method: 'POST', body: fd });
+            const json = await res.json();
+            if (!json.success) throw new Error('ImgBB Upload Failed');
+            return json.data.display_url || json.data.url;
+        }
+
+        // ============================================================
+        // 4. APP STATE
+        // ============================================================
+        let shopSettings = {
+            shopName: "BD UNIQUE BAZAR",
+            logoUrl: "https://cdn-icons-png.flaticon.com/512/3144/3144456.png",
+            deliveryCharge: 60,
+            bkashNumber: "01700000000",
+            nagadNumber: "01800000000",
+            resellerRegFee: 200,
+            resellerRefBonus: 70,
+            resellerMinWithdraw: 200,
+            appVersion: APP_VERSION
+        };
+
+        let categoriesData = {};
+        let productsData = {};
+        let globalNotifs = {};
+        let resellerNotifs = {};
+        let resellerOrders = [];
+        let resellerWithdraws = [];
+        let resellerPassbook = [];
+        let myReferrals = [];
+
+        let currentResellerMobile = localStorage.getItem('bdUniqueResellerMobile') || null;
+        let currentReseller = null;
+
+        let selectedCategory = 'all';
+        let selectedOrderFilter = 'all';
+        let activeProductId = null;
+        let activeProdImgs = [];
+        let seenGlobalIds = JSON.parse(localStorage.getItem('bdUniqueResellerSeenNotifs') || '[]');
+
+        // KYC Upload Temp URLs
+        let kycUploads = { front: '', back: '', selfie: '', payment: '' };
+
+        // Live Chat refs
+        let chatRef = null;
+        let chatHandler = null;
+
+        // ============================================================
+        // 5. UTILITIES
+        // ============================================================
+        function escapeHtml(str) {
+            return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#039;');
+        }
+        function formatDate(ts) {
+            if (!ts) return '';
+            return new Date(ts).toLocaleString('bn-BD', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+        }
+        function showToast(msg, type = 'info') {
+            const w = document.getElementById('toastWrap');
+            const d = document.createElement('div');
+            d.className = `toast ${type}`;
+            const ic = type === 'success' ? 'fa-check-circle' : type === 'error' ? 'fa-circle-exclamation' : 'fa-circle-info';
+            d.innerHTML = `<i class="fas ${ic}"></i><span>${escapeHtml(msg)}</span>`;
+            w.appendChild(d);
+            setTimeout(() => d.remove(), 3400);
+        }
+        function openModal(id) { document.getElementById(id).style.display = 'flex'; }
+        function closeModal(id) { document.getElementById(id).style.display = 'none'; }
+        document.querySelectorAll('.modal-overlay').forEach(ov => {
+            ov.addEventListener('click', (e) => {
+                if (e.target === ov) {
+                    if (ov.id === 'prodModal') closeProdModal();
+                    else if (ov.id === 'chatModal') closeChatModal();
+                    else ov.style.display = 'none';
+                }
+            });
+        });
+
+        async function copyText(text, label = 'কপি হয়েছে') {
+            try { await navigator.clipboard.writeText(text); showToast(label, 'success'); }
+            catch (e) { showToast(text, 'info'); }
+        }
+        function getProductImages(p) {
+            if (!p) return [];
+            if (Array.isArray(p.images) && p.images.length) return p.images.filter(Boolean);
+            if (p.images && typeof p.images === 'object') return Object.values(p.images).filter(Boolean);
+            return p.image ? [p.image] : ['https://via.placeholder.com/400'];
+        }
+        function getProductCode(id, p) {
+            if (p && p.code) return p.code;
+            return 'BUB-' + String(id).replace(/[^a-zA-Z0-9]/g, '').slice(-4).toUpperCase();
+        }
+        function getWholesalePrice(p) {
+            return Number(p.resellerPrice || p.price || 0);
+        }
+        function getCategoryName(catId) {
+            const c = categoriesData[catId];
+            if (!c) return catId || 'অন্যান্য';
+            return typeof c === 'string' ? c : (c.name || catId);
+        }
+        function buildVideoEmbedHtml(url) {
+            if (!url || !url.trim()) return '';
+            const u = url.trim();
+            const yt = u.match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
+            if (yt) return `<iframe src="https://www.youtube.com/embed/${yt[1]}?autoplay=1&rel=0" allow="autoplay; encrypted-media" allowfullscreen></iframe>`;
+            const tt = u.match(/tiktok\.com\/.*\/video\/(\d+)/);
+            if (tt) return `<iframe src="https://www.tiktok.com/embed/v2/${tt[1]}" allow="autoplay; encrypted-media" allowfullscreen></iframe>`;
+            return `<div style="text-align:center; color:#fff; padding:20px;"><p style="margin-bottom:12px;">ভিডিও দেখতে নিচে ট্যাপ করুন</p><a href="${escapeHtml(u)}" target="_blank" class="btn btn-primary" style="text-decoration:none;"><i class="fas fa-play"></i> ভিডিও ওপেন</a></div>`;
+        }
+
+        // ============================================================
+        // 6. BOOT & REFERRAL LINK DETECTION
+        // ============================================================
+        async function initResellerApp() {
+            document.getElementById('versionFoot').innerText = `BD UNIQUE BAZAR RESELLER • v${APP_VERSION}`;
+
+            // Detect ?ref=BUBR-XXXX from URL
+            const urlRef = new URLSearchParams(window.location.search).get('ref');
+            if (urlRef && urlRef.trim()) {
+                const cleanRef = urlRef.trim().toUpperCase();
+                const refInput = document.getElementById('rRefCodeInput');
+                refInput.value = cleanRef;
+                refInput.readOnly = true;
+                refInput.style.background = '#f0fdf4';
+                const pill = document.getElementById('refLockedPill');
+                pill.innerHTML = `<i class="fas fa-gift"></i> রেফার কোড যুক্ত হয়েছে: <strong>${escapeHtml(cleanRef)}</strong>`;
+                pill.style.display = 'block';
+                switchAuthTab('register');
+            }
+
+            // Load Settings first (needed for bKash/Nagad on Reg screen)
+            await loadCatalogAndSettings();
+
+            if (currentResellerMobile) {
+                await verifyAndRouteReseller(currentResellerMobile);
+            }
+        }
+
+        async function loadCatalogAndSettings(forceFresh = false) {
+            try {
+                if (!forceFresh) {
+                    const cached = localStorage.getItem(CACHE_KEY);
+                    if (cached) {
+                        const parsed = JSON.parse(cached);
+                        if (Date.now() - parsed.savedAt < CACHE_TTL) {
+                            applyCatalogData(parsed.data);
+                        }
+                    }
+                }
+                const [settings, categories, products, gNotifs] = await Promise.all([
+                    restGet('settings'),
+                    restGet('categories'),
+                    restGet('products'),
+                    restGet('notifications/global')
+                ]);
+                const bundle = {
+                    settings: settings || shopSettings,
+                    categories: categories || {},
+                    products: products || {},
+                    globalNotifs: gNotifs || {}
+                };
+                localStorage.setItem(CACHE_KEY, JSON.stringify({ savedAt: Date.now(), data: bundle }));
+                applyCatalogData(bundle);
+            } catch (e) {
+                console.warn('Settings/catalog fetch:', e);
+            }
+        }
+
+        function applyCatalogData(bundle) {
+            shopSettings = { ...shopSettings, ...(bundle.settings || {}) };
+            categoriesData = bundle.categories || {};
+            productsData = bundle.products || {};
+            globalNotifs = bundle.globalNotifs || {};
+
+            if (shopSettings.appVersion && shopSettings.appVersion !== APP_VERSION) {
+                document.getElementById('updateBar').style.display = 'flex';
+            }
+
+            if (shopSettings.logoUrl) {
+                document.getElementById('authLogo').src = shopSettings.logoUrl;
+                document.getElementById('topShopLogo').src = shopSettings.logoUrl;
+            }
+            const fee = Number(shopSettings.resellerRegFee ?? 200);
+            const bonus = Number(shopSettings.resellerRefBonus ?? 70);
+            const minWd = Number(shopSettings.resellerMinWithdraw ?? 200);
+            document.getElementById('regFeeDisplay').innerText = fee;
+            document.getElementById('regFeeDisplay2').innerText = fee;
+            document.getElementById('refBonusDisplay').innerText = bonus;
+            document.getElementById('dashRefBonusAmt').innerText = bonus;
+            document.getElementById('minWithdrawLabel').innerText = minWd;
+
+            document.getElementById('adminPayNumbersBox').innerHTML = `
+                <div><strong>বিকাশ (Send Money):</strong> ${escapeHtml(shopSettings.bkashNumber)}
+                    <button type="button" class="btn btn-outline btn-sm" style="padding:1px 7px; font-size:11px;" onclick="copyText('${escapeHtml(shopSettings.bkashNumber)}','বিকাশ নম্বর কপি হয়েছে')">কপি</button>
+                </div>
+                <div style="margin-top:4px;"><strong>নগদ (Send Money):</strong> ${escapeHtml(shopSettings.nagadNumber)}
+                    <button type="button" class="btn btn-outline btn-sm" style="padding:1px 7px; font-size:11px;" onclick="copyText('${escapeHtml(shopSettings.nagadNumber)}','নগদ নম্বর কপি হয়েছে')">কপি</button>
+                </div>
+            `;
+
+            renderCategoryPills();
+            renderResellerProducts();
+            updateNotifBadge();
+        }
+
+        function applyVersionUpdate() {
+            localStorage.removeItem(CACHE_KEY);
+            const u = new URL(window.location.href);
+            u.searchParams.set('v', Date.now());
+            window.location.replace(u.toString());
+        }
+
+        // ============================================================
+        // 7. AUTH, KYC UPLOAD & ৳200 REGISTRATION
+        // ============================================================
+        function switchAuthTab(tab) {
+            document.getElementById('tabLoginBtn').classList.toggle('active', tab === 'login');
+            document.getElementById('tabRegBtn').classList.toggle('active', tab === 'register');
+            document.getElementById('loginFormWrap').style.display = tab === 'login' ? 'block' : 'none';
+            document.getElementById('registerFormWrap').style.display = tab === 'register' ? 'block' : 'none';
+        }
+
+        function toggleIdBackBox() {
+            const type = document.getElementById('rIdType').value;
+            const backBox = document.getElementById('kycBackBox');
+            const frontLbl = document.getElementById('kycFrontLabel');
+            if (type === 'BirthCert') {
+                backBox.style.display = 'none';
+                frontLbl.innerText = 'জন্মনিবন্ধন ছবি *';
+            } else {
+                backBox.style.display = 'flex';
+                frontLbl.innerText = 'NID সামনের ছবি *';
+            }
+        }
+
+        async function handleKycUpload(input, slot) {
+            const file = input.files[0];
+            if (!file) return;
+            const boxMap = { front: 'kycFrontBox', back: 'kycBackBox', selfie: 'kycPhotoBox', payment: 'kycPayProofBox' };
+            const box = document.getElementById(boxMap[slot]);
+            const span = box.querySelector('span');
+            const oldTxt = span.innerText;
+            span.innerText = 'আপলোড হচ্ছে...';
+            try {
+                const url = await uploadToImgBB(file, 900);
+                kycUploads[slot] = url;
+                box.classList.add('uploaded');
+                const existingImg = box.querySelector('img');
+                if (existingImg) existingImg.src = url;
+                else {
+                    const img = document.createElement('img');
+                    img.src = url;
+                    box.prepend(img);
+                    const ic = box.querySelector('i');
+                    if (ic) ic.style.display = 'none';
+                }
+                span.innerText = 'আপলোড সম্পন্ন ✓';
+                showToast('ছবি সফলভাবে আপলোড হয়েছে!', 'success');
+            } catch (e) {
+                span.innerText = oldTxt;
+                showToast('ছবি আপলোড করা যায়নি! আবার চেষ্টা করুন।', 'error');
+            }
+            input.value = '';
+        }
+
+        async function handleResellerRegister() {
+            const name = document.getElementById('rName').value.trim();
+            const mobile = document.getElementById('rMobile').value.trim();
+            const shopName = document.getElementById('rShopName').value.trim();
+            const password = document.getElementById('rPass').value.trim();
+            const village = document.getElementById('rVillage').value.trim();
+            const thana = document.getElementById('rThana').value.trim();
+            const district = document.getElementById('rDistrict').value.trim();
+            const payMethod = document.getElementById('rPayMethod').value;
+            const payAccount = document.getElementById('rPayAccount').value.trim();
+            const idType = document.getElementById('rIdType').value;
+            const idNumber = document.getElementById('rIdNumber').value.trim();
+            const refCodeInput = document.getElementById('rRefCodeInput').value.trim().toUpperCase();
+            const feeMethod = document.getElementById('rFeeMethod').value;
+            const feeSender = document.getElementById('rFeeSender').value.trim();
+            const feeTrxId = document.getElementById('rFeeTrxId').value.trim().toUpperCase();
+
+            // Strict Validations
+            if (!name || !shopName || !village || !thana || !district) return showToast('নাম, শপের নাম ও সম্পূর্ণ ঠিকানা পূরণ করুন', 'error');
+            if (!/^01[3-9]\d{8}$/.test(mobile)) return showToast('সঠিক ১১ ডিজিটের মোবাইল নম্বর দিন', 'error');
+            if (password.length < 4) return showToast('কমপক্ষে ৪ অক্ষরের পাসওয়ার্ড দিন', 'error');
+            if (!/^01[3-9]\d{8}$/.test(payAccount)) return showToast('সঠিক বিকাশ/নগদ নম্বর দিন', 'error');
+            if (idNumber.length < 6) return showToast('সঠিক ভোটার আইডি বা জন্মনিবন্ধন নম্বর দিন', 'error');
+            if (!kycUploads.front) return showToast('আইডি কার্ড / জন্মনিবন্ধনের ছবি আপলোড করুন', 'error');
+            if (idType === 'NID' && !kycUploads.back) return showToast('NID-এর পেছনের ছবি আপলোড করুন', 'error');
+            if (!kycUploads.selfie) return showToast('আপনার নিজের পরিষ্কার ছবি আপলোড করুন', 'error');
+            if (!/^01[3-9]\d{8}$/.test(feeSender)) return showToast('পেমেন্ট সেন্ডার মোবাইল নম্বর সঠিক নয়', 'error');
+            if (feeTrxId.length < 5) return showToast('সঠিক ট্রানজেকশন আইডি (TrxID) লিখুন', 'error');
+
+            const btn = document.getElementById('regSubmitBtn');
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> যাচাই ও জমা হচ্ছে...';
+
+            try {
+                // 1) Prevent Duplicate Mobile, Duplicate TrxID, Duplicate ID Number
+                const safeTrxKey = feeTrxId.replace(/[.#$\[\]\/]/g, '_');
+                const safeIdKey = idNumber.replace(/[^a-zA-Z0-9]/g, '');
+
+                const [existingMobile, existingTrx, existingKyc, allResellers] = await Promise.all([
+                    restGet(`resellers/${mobile}`),
+                    restGet(`usedTrxIds/${safeTrxKey}`),
+                    restGet(`usedKycIds/${safeIdKey}`),
+                    refCodeInput ? restGet('resellers') : Promise.resolve(null)
+                ]);
+
+                if (existingMobile) {
+                    showToast('এই মোবাইল নম্বরে ইতিমধ্যেই রিসেলার অ্যাকাউন্ট আছে!', 'error');
+                    return;
+                }
+                if (existingTrx) {
+                    showToast('এই TrxID আগে ব্যবহার করা হয়েছে! সঠিক TrxID দিন।', 'error');
+                    return;
+                }
+                if (existingKyc) {
+                    showToast('এই NID/জন্মনিবন্ধন নম্বর দিয়ে ইতিমধ্যেই অ্যাকাউন্ট খোলা হয়েছে!', 'error');
+                    return;
+                }
+
+                // 2) Validate Referral Code (if provided)
+                let referredByMobile = '';
+                let referredByCode = '';
+                if (refCodeInput && allResellers) {
+                    const refMatch = Object.entries(allResellers).find(([m, r]) =>
+                        r && r.refCode && r.refCode.toUpperCase() === refCodeInput && r.status === 'approved' && m !== mobile
+                    );
+                    if (!refMatch) {
+                        showToast('রেফার কোডটি সঠিক নয় বা অ্যাক্টিভ নয়! খালি রেখে অথবা সঠিক কোড দিন।', 'error');
+                        return;
+                    }
+                    referredByMobile = refMatch[0];
+                    referredByCode = refCodeInput;
+                }
+
+                // 3) Create Unique Ref Code for this new reseller
+                const myRefCode = 'BUBR-' + mobile.slice(-4) + Math.floor(10 + Math.random() * 89);
+
+                const resellerObj = {
+                    mobile,
+                    password,
+                    name,
+                    shopName,
+                    village,
+                    thana,
+                    district,
+                    address: `গ্রাম: ${village}, থানা: ${thana}, জেলা: ${district}`,
+                    payMethod,
+                    payAccount,
+                    idType,
+                    idNumber,
+                    idFrontUrl: kycUploads.front,
+                    idBackUrl: kycUploads.back || '',
+                    photoUrl: kycUploads.selfie,
+                    regFeeAmount: Number(shopSettings.resellerRegFee ?? 200),
+                    regFeeMethod: feeMethod,
+                    regFeeSender: feeSender,
+                    regFeeTrxId: feeTrxId,
+                    regFeeProofUrl: kycUploads.payment || '',
+                    refCode: myRefCode,
+                    referredBy: referredByMobile,
+                    referredByCode,
+                    referralBonusPaid: false,
+                    walletBalance: 0,
+                    totalEarned: 0,
+                    totalReferrals: 0,
+                    status: 'pending',
+                    createdAt: Date.now()
+                };
+
+                await Promise.all([
+                    restSet(`resellers/${mobile}`, resellerObj),
+                    restSet(`usedTrxIds/${safeTrxKey}`, { mobile, createdAt: Date.now() }),
+                    restSet(`usedKycIds/${safeIdKey}`, { mobile, idType, createdAt: Date.now() })
+                ]);
+
+                localStorage.setItem('bdUniqueResellerMobile', mobile);
+                currentResellerMobile = mobile;
+                currentReseller = resellerObj;
+                showToast('আবেদন সফলভাবে জমা হয়েছে! অ্যাডমিন যাচাইয়ের পর অ্যাকাউন্ট চালু হবে।', 'success');
+                routeByResellerStatus();
+            } catch (e) {
+                console.error(e);
+                showToast('আবেদন জমা দিতে সমস্যা হয়েছে! ইন্টারনেট চেক করুন।', 'error');
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = '<i class="fas fa-paper-plane"></i> নিবন্ধন ও ভেরিফিকেশন আবেদন জমা দিন';
+            }
+        }
+
+        async function handleResellerLogin() {
+            const mobile = document.getElementById('loginMobile').value.trim();
+            const pass = document.getElementById('loginPass').value.trim();
+            if (!/^01[3-9]\d{8}$/.test(mobile)) return showToast('সঠিক ১১ ডিজিটের মোবাইল নম্বর দিন', 'error');
+            if (!pass) return showToast('পাসওয়ার্ড লিখুন', 'error');
+
+            const btn = document.getElementById('loginBtn');
+            btn.disabled = true;
+            try {
+                const data = await restGet(`resellers/${mobile}`);
+                if (!data) return showToast('এই নম্বরে কোনো রিসেলার অ্যাকাউন্ট নেই! নিবন্ধন করুন।', 'error');
+                if (data.password !== pass) return showToast('পাসওয়ার্ড ভুল হয়েছে!', 'error');
+
+                localStorage.setItem('bdUniqueResellerMobile', mobile);
+                currentResellerMobile = mobile;
+                currentReseller = data;
+                showToast(`স্বাগতম, ${data.name}!`, 'success');
+                routeByResellerStatus();
+            } catch (e) {
+                showToast('লগইন করতে সমস্যা হয়েছে!', 'error');
+            } finally {
+                btn.disabled = false;
+            }
+        }
+
+        async function verifyAndRouteReseller(mobile) {
+            try {
+                const data = await restGet(`resellers/${mobile}`);
+                if (!data) {
+                    localStorage.removeItem('bdUniqueResellerMobile');
+                    currentResellerMobile = null;
+                    return;
+                }
+                currentReseller = data;
+                routeByResellerStatus();
+            } catch (e) {
+                showToast('অ্যাকাউন্ট তথ্য লোড করা যায়নি', 'error');
+            }
+        }
+
+        function routeByResellerStatus() {
+            if (!currentReseller) return;
+            document.getElementById('authScreen').style.display = 'none';
+
+            if (currentReseller.status === 'approved') {
+                document.getElementById('statusScreen').style.display = 'none';
+                document.getElementById('appShell').style.display = 'block';
+                populateResellerUI();
+                loadResellerActivityData();
+            } else {
+                document.getElementById('appShell').style.display = 'none';
+                document.getElementById('statusScreen').style.display = 'flex';
+                const iconEl = document.getElementById('statusIconCircle');
+                const titleEl = document.getElementById('statusTitle');
+                const descEl = document.getElementById('statusDesc');
+
+                if (currentReseller.status === 'blocked' || currentReseller.status === 'rejected') {
+                    iconEl.style.background = '#fee2e2';
+                    iconEl.style.color = '#dc2626';
+                    iconEl.innerHTML = '<i class="fas fa-ban"></i>';
+                    titleEl.innerText = currentReseller.status === 'rejected' ? 'আবেদন বাতিল করা হয়েছে' : 'অ্যাকাউন্ট স্থগিত আছে';
+                    descEl.innerText = currentReseller.rejectReason || 'আপনার তথ্য বা পেমেন্টে অসঙ্গতি পাওয়া গেছে। বিস্তারিত জানতে অ্যাডমিন চ্যাটে যোগাযোগ করুন।';
+                } else {
+                    iconEl.style.background = '#fef3c7';
+                    iconEl.style.color = '#d97706';
+                    iconEl.innerHTML = '<i class="fas fa-hourglass-half"></i>';
+                    titleEl.innerText = 'ভেরিফিকেশন প্রক্রিয়াধীন';
+                    descEl.innerText = 'আপনার ভোটার আইডি/জন্মনিবন্ধন ও ৳২০০ পেমেন্টের TrxID অ্যাডমিন যাচাই করছেন। অ্যাপ্রুভ হলেই আপনি পণ্য শেয়ার, অর্ডার ও রেফার বোনাস উপভোগ করতে পারবেন।';
+                }
+
+                document.getElementById('statusMetaBox').innerHTML = `
+                    <div><strong>নাম:</strong> ${escapeHtml(currentReseller.name)} (${escapeHtml(currentReseller.mobile)})</div>
+                    <div><strong>শপের নাম:</strong> ${escapeHtml(currentReseller.shopName)}</div>
+                    <div><strong>পেমেন্ট TrxID:</strong> ${escapeHtml(currentReseller.regFeeTrxId)} (${escapeHtml(currentReseller.regFeeMethod)})</div>
+                    <div><strong>স্ট্যাটাস:</strong> <span class="status-pill st-${escapeHtml(currentReseller.status)}">${escapeHtml(currentReseller.status)}</span></div>
+                `;
+            }
+        }
+
+        async function recheckApprovalStatus() {
+            showToast('স্ট্যাটাস যাচাই হচ্ছে...', 'info');
+            await verifyAndRouteReseller(currentResellerMobile);
+        }
+
+        function logoutReseller() {
+            localStorage.removeItem('bdUniqueResellerMobile');
+            location.reload();
+        }
+
+        // ============================================================
+        // 8. RESELLER DATA & DASHBOARD RENDERING
+        // ============================================================
+        function populateResellerUI() {
+            document.getElementById('topResellerShopName').innerText = currentReseller.shopName || currentReseller.name;
+            document.getElementById('myRefCodeText').innerText = currentReseller.refCode || '-';
+            document.getElementById('dashWalletBalance').innerText = `৳${Number(currentReseller.walletBalance || 0)}`;
+            document.getElementById('dashTotalEarned').innerText = `৳${Number(currentReseller.totalEarned || 0)}`;
+            document.getElementById('dashTotalRefs').innerText = `${Number(currentReseller.totalReferrals || 0)} জন`;
+            document.getElementById('walletAvailLabel').innerText = `ব্যালেন্স: ৳${Number(currentReseller.walletBalance || 0)}`;
+
+            // Withdraw prefill
+            document.getElementById('wdMethod').value = currentReseller.payMethod || 'bKash';
+            document.getElementById('wdAccount').value = currentReseller.payAccount || currentReseller.mobile;
+
+            // Profile prefill
+            if (currentReseller.photoUrl) document.getElementById('profAvatar').src = currentReseller.photoUrl;
+            document.getElementById('profNameHeader').innerText = `${currentReseller.name} (${currentReseller.mobile})`;
+            document.getElementById('profRefHeader').innerText = `রেফার কোড: ${currentReseller.refCode}`;
+            document.getElementById('profKycHeader').innerText = `✓ KYC ভেরিফাইড (${currentReseller.idType === 'NID' ? 'NID' : 'জন্মনিবন্ধন'}: ${currentReseller.idNumber})`;
+            document.getElementById('profShopName').value = currentReseller.shopName || '';
+            document.getElementById('profPayMethod').value = currentReseller.payMethod || 'bKash';
+            document.getElementById('profPayAccount').value = currentReseller.payAccount || '';
+            document.getElementById('profVillage').value = currentReseller.village || '';
+            document.getElementById('profThana').value = currentReseller.thana || '';
+            document.getElementById('profDistrict').value = currentReseller.district || '';
+        }
+
+        async function loadResellerActivityData() {
+            if (!currentResellerMobile) return;
+            try {
+                const [freshProfile, allOrders, allWithdraws, passbook, rNotifs, allResellers] = await Promise.all([
+                    restGet(`resellers/${currentResellerMobile}`),
+                    restGet('orders'),
+                    restGet('resellerWithdrawals'),
+                    restGet(`resellerWalletLogs/${currentResellerMobile}`),
+                    restGet(`notifications/resellers/${currentResellerMobile}`),
+                    restGet('resellers')
+                ]);
+
+                if (freshProfile) {
+                    currentReseller = freshProfile;
+                    if (currentReseller.status !== 'approved') return routeByResellerStatus();
+                }
+
+                resellerOrders = Object.entries(allOrders || {})
+                    .map(([key, o]) => ({ key, ...o }))
+                    .filter(o => o.orderSource === 'reseller' && o.resellerMobile === currentResellerMobile)
+                    .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+
+                resellerWithdraws = Object.entries(allWithdraws || {})
+                    .map(([key, w]) => ({ key, ...w }))
+                    .filter(w => w.mobile === currentResellerMobile)
+                    .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+
+                resellerPassbook = Object.entries(passbook || {})
+                    .map(([key, l]) => ({ key, ...l }))
+                    .sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
+
+                myReferrals = Object.entries(allResellers || {})
+                    .map(([mob, r]) => ({ mobile: mob, ...r }))
+                    .filter(r => r.referredBy === currentResellerMobile)
+                    .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+
+                resellerNotifs = rNotifs || {};
+
+                // Pending Profit calculation
+                const pendingProfit = resellerOrders
+                    .filter(o => ['Pending', 'Confirmed', 'Shipped'].includes(o.status || 'Pending'))
+                    .reduce((sum, o) => sum + Number(o.resellerProfit || 0), 0);
+                document.getElementById('dashPendingProfit').innerText = `৳${pendingProfit}`;
+
+                populateResellerUI();
+                renderResellerOrders();
+                renderWalletSection();
+                updateNotifBadge();
+            } catch (e) {
+                console.warn('Activity fetch:', e);
+            }
+        }
+
+        async function manualRefresh() {
+            const ic = document.getElementById('refreshIcon');
+            ic.classList.add('fa-spin');
+            await loadCatalogAndSettings(true);
+            await loadResellerActivityData();
+            ic.classList.remove('fa-spin');
+            showToast('সব তথ্য আপডেট হয়েছে!', 'success');
+        }
+
+        function switchView(v) {
+            document.querySelectorAll('.view-sec').forEach(s => s.classList.toggle('active', s.id === `view-${v}`));
+            document.querySelectorAll('.bnav-btn').forEach(b => b.classList.toggle('active', b.dataset.v === v));
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Referral Copy & Share
+        function copyMyRefCode() {
+            copyText(currentReseller.refCode, 'রেফার কোড কপি হয়েছে!');
+        }
+        async function shareMyRefLink() {
+            const link = `${window.location.origin}${window.location.pathname}?ref=${encodeURIComponent(currentReseller.refCode)}`;
+            const msg = `BD UNIQUE BAZAR-এর সাথে রিসেলিং শুরু করুন ঘরে বসেই! আমার রেফার কোড (${currentReseller.refCode}) ব্যবহার করে নিবন্ধন করুন:\n${link}`;
+            if (navigator.share) {
+                try { await navigator.share({ title: 'BD UNIQUE BAZAR রিসেলার', text: msg, url: link }); return; } catch (e) {}
+            }
+            copyText(msg, 'রেফার লিংক কপি হয়েছে! এখন শেয়ার করুন।');
+        }
+
+        // ============================================================
+        // 9. PRODUCTS CATALOG & SOCIAL MEDIA POST KIT
+        // ============================================================
+        function renderCategoryPills() {
+            const box = document.getElementById('resellerCatPills');
+            let html = `<button class="cat-pill ${selectedCategory === 'all' ? 'active' : ''}" onclick="selectResellerCat('all')"><i class="fas fa-th-large"></i> সব পণ্য</button>`;
+            for (const [id, cat] of Object.entries(categoriesData)) {
+                const name = typeof cat === 'string' ? cat : (cat.name || id);
+                const icon = (typeof cat === 'object' && cat.icon) ? cat.icon : 'fa-tag';
+                html += `<button class="cat-pill ${selectedCategory === id ? 'active' : ''}" onclick="selectResellerCat('${id}')"><i class="fas ${escapeHtml(icon)}"></i> ${escapeHtml(name)}</button>`;
+            }
+            box.innerHTML = html;
+        }
+
+        function selectResellerCat(catId) {
+            selectedCategory = catId;
+            renderCategoryPills();
+            renderResellerProducts();
+        }
+
+        function renderResellerProducts() {
+            const grid = document.getElementById('resellerProductGrid');
+            const q = (document.getElementById('prodSearchInput')?.value || '').trim().toLowerCase();
+            const list = Object.entries(productsData)
+                .filter(([id, p]) => {
+                    const code = getProductCode(id, p).toLowerCase();
+                    const matchCat = selectedCategory === 'all' || p.category === selectedCategory;
+                    const matchQ = !q || (p.name || '').toLowerCase().includes(q) || code.includes(q) || getCategoryName(p.category).toLowerCase().includes(q);
+                    return matchCat && matchQ;
+                })
+                .sort((a, b) => (b[1].createdAt || 0) - (a[1].createdAt || 0));
+
+            if (list.length === 0) {
+                grid.innerHTML = `<div class="empty-box" style="grid-column:1/-1;"><i class="fas fa-box-open"></i>কোনো পণ্য পাওয়া যায়নি!</div>`;
+                return;
+            }
+
+            grid.innerHTML = list.map(([id, p]) => {
+                const imgs = getProductImages(p);
+                const code = getProductCode(id, p);
+                const wholesale = getWholesalePrice(p);
+                const market = Number(p.price || wholesale);
+                const out = p.stock !== undefined && Number(p.stock) <= 0;
+                const estProfit = market > wholesale ? (market - wholesale) : null;
+                return `
+                    <div class="p-card" onclick="openProductDetail('${id}')">
+                        <div class="p-img-wrap">
+                            <img src="${escapeHtml(imgs[0])}" loading="lazy" alt="" onerror="this.src='https://via.placeholder.com/300'">
+                            <span class="p-code-tag">${escapeHtml(code)}</span>
+                            <div class="p-media-tags">
+                                ${imgs.length > 1 ? `<span><i class="fas fa-images"></i> ${imgs.length}</span>` : ''}
+                                ${p.videoUrl ? `<span><i class="fas fa-play"></i></span>` : ''}
+                            </div>
+                            ${out ? `<div class="p-stock-out">স্টক শেষ</div>` : ''}
+                        </div>
+                        <div class="p-info">
+                            <div class="p-name">${escapeHtml(p.name)}</div>
+                            <div class="p-price-box">
+                                <div class="p-wholesale">রিসেলার দাম: ৳${wholesale}</div>
+                                <div class="p-market">বাজারমূল্য: ৳${market} • স্টক: ${p.stock ?? 0}</div>
+                                <div class="p-profit-hint">${estProfit ? `আনুমানিক লাভ: ৳${estProfit}+` : 'নিজের ইচ্ছামতো লাভ যোগ করুন'}</div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function openProductDetail(id) {
+            const p = productsData[id];
+            if (!p) return;
+            activeProductId = id;
+            activeProdImgs = getProductImages(p);
+            const code = getProductCode(id, p);
+            const wholesale = getWholesalePrice(p);
+            const out = p.stock !== undefined && Number(p.stock) <= 0;
+
+            document.getElementById('pmCodeTitle').innerHTML = `<i class="fas fa-barcode"></i> কোড: ${escapeHtml(code)}`;
+            document.getElementById('pmCat').innerText = getCategoryName(p.category);
+            document.getElementById('pmName').innerText = p.name;
+            document.getElementById('pmWholesale').innerText = `৳${wholesale}`;
+            document.getElementById('pmMarket').innerText = `৳${p.price || wholesale}`;
+            document.getElementById('pmDesc').innerText = p.description || 'বিস্তারিত বিবরণ নেই।';
+
+            const stEl = document.getElementById('pmStock');
+            stEl.innerText = out ? 'স্টক শেষ' : `স্টক: ${p.stock ?? 0}টি`;
+            stEl.style.background = out ? '#fee2e2' : '#dcfce7';
+            stEl.style.color = out ? '#991b1b' : '#166534';
+            document.getElementById('pmOrderBtn').disabled = out;
+
+            // Media gallery
+            document.getElementById('pmVideoBox').innerHTML = '';
+            document.getElementById('pmVideoBox').style.display = 'none';
+            document.getElementById('pmHeroBox').style.display = 'block';
+            document.getElementById('pmMainImg').src = activeProdImgs[0];
+
+            const strip = document.getElementById('pmThumbStrip');
+            if (activeProdImgs.length > 1 || p.videoUrl) {
+                strip.style.display = 'flex';
+                let h = activeProdImgs.map((src, i) => `
+                    <div class="thumb-item ${i === 0 ? 'active' : ''}" onclick="showPmImg(${i}, this)"><img src="${escapeHtml(src)}"></div>
+                `).join('');
+                if (p.videoUrl) {
+                    h += `<button class="thumb-vid" id="pmVidBtn" onclick="showPmVideo()"><i class="fas fa-play-circle" style="font-size:17px;"></i>ভিডিও</button>`;
+                }
+                strip.innerHTML = h;
+            } else {
+                strip.style.display = 'none';
+            }
+            openModal('prodModal');
+        }
+
+        function showPmImg(idx, el) {
+            document.getElementById('pmVideoBox').innerHTML = '';
+            document.getElementById('pmVideoBox').style.display = 'none';
+            document.getElementById('pmHeroBox').style.display = 'block';
+            document.getElementById('pmMainImg').src = activeProdImgs[idx];
+            document.querySelectorAll('#pmThumbStrip .thumb-item').forEach(x => x.classList.remove('active'));
+            if (el) el.classList.add('active');
+            const vb = document.getElementById('pmVidBtn');
+            if (vb) vb.classList.remove('active');
+        }
+
+        function showPmVideo() {
+            const p = productsData[activeProductId];
+            if (!p || !p.videoUrl) return;
+            document.getElementById('pmHeroBox').style.display = 'none';
+            const vb = document.getElementById('pmVideoBox');
+            vb.innerHTML = buildVideoEmbedHtml(p.videoUrl);
+            vb.style.display = 'flex';
+            document.querySelectorAll('#pmThumbStrip .thumb-item').forEach(x => x.classList.remove('active'));
+            const btn = document.getElementById('pmVidBtn');
+            if (btn) btn.classList.add('active');
+        }
+
+        function closeProdModal() {
+            document.getElementById('pmVideoBox').innerHTML = '';
+            closeModal('prodModal');
+        }
+
+        // Clean Copy for Social Media (NO wholesale price, NO BD UNIQUE BAZAR branding)
+        function copyCleanProductPost() {
+            const p = productsData[activeProductId];
+            if (!p) return;
+            const code = getProductCode(activeProductId, p);
+            const cleanText = `✨ ${p.name}\n🔖 কোড: ${code}\n\n📝 বিবরণ:\n${p.description || 'প্রিমিয়াম কোয়ালিটি পণ্য।'}\n\n💰 মূল্য: ৳ [আপনার দাম লিখুন]\n🚚 সারাদেশে হোম ডেলিভারি সুবিধা!\n📩 অর্ডার করতে ইনবক্স করুন।`;
+            copyText(cleanText, 'সোশ্যাল মিডিয়া পোস্ট কপি হয়েছে! এখন পেস্ট করে দাম বসান।');
+        }
+
+        async function downloadAllProductPhotos() {
+            if (!activeProdImgs.length) return;
+            showToast(`${activeProdImgs.length}টি ছবি ডাউনলোড শুরু হচ্ছে...`, 'info');
+            for (let i = 0; i < activeProdImgs.length; i++) {
+                try {
+                    const res = await fetch(activeProdImgs[i]);
+                    const blob = await res.blob();
+                    const url = URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    a.href = url;
+                    a.download = `${getProductCode(activeProductId, productsData[activeProductId])}_photo_${i + 1}.jpg`;
+                    document.body.appendChild(a);
+                    a.click();
+                    a.remove();
+                    setTimeout(() => URL.revokeObjectURL(url), 1500);
+                } catch (e) {
+                    window.open(activeProdImgs[i], '_blank');
+                }
+            }
+            showToast('ছবি ডাউনলোড সম্পন্ন!', 'success');
+        }
+
+        function chatAboutProduct() {
+            const p = productsData[activeProductId];
+            if (!p) return;
+            const code = getProductCode(activeProductId, p);
+            closeProdModal();
+            openChatModal(`আসসালামু আলাইকুম, পণ্যের কোড: ${code} (${p.name}) সম্পর্কে জানতে চাই।`);
+        }
+
+        // ============================================================
+        // 10. RESELLER ORDER SUBMISSION (MARGIN SYSTEM)
+        // ============================================================
+        function openResellerOrderModal() {
+            const p = productsData[activeProductId];
+            if (!p) return;
+            const wholesale = getWholesalePrice(p);
+            const suggested = Math.max(wholesale + 150, Number(p.price || wholesale));
+
+            document.getElementById('ofProductHeader').innerHTML = `
+                <strong>${escapeHtml(p.name)}</strong> (${escapeHtml(getProductCode(activeProductId, p))})<br>
+                <span style="color:var(--primary); font-weight:700;">রিসেলার পাইকারি দাম: ৳${wholesale} / পিস</span>
+            `;
+            document.getElementById('ofQty').value = 1;
+            document.getElementById('ofSellPrice').value = suggested;
+            document.getElementById('ofCustName').value = '';
+            document.getElementById('ofCustMobile').value = '';
+            document.getElementById('ofVillage').value = '';
+            document.getElementById('ofThana').value = '';
+            document.getElementById('ofDistrict').value = '';
+            document.getElementById('ofPayMethod').value = 'COD';
+            document.getElementById('ofTrxId').value = '';
+            document.getElementById('ofNote').value = '';
+            toggleOrderTrxField();
+            recalcOrderProfit();
+
+            closeProdModal();
+            openModal('orderFormModal');
+        }
+
+        function toggleOrderTrxField() {
+            const m = document.getElementById('ofPayMethod').value;
+            document.getElementById('ofTrxWrap').style.display = (m === 'bKash_Advance' || m === 'Nagad_Advance') ? 'block' : 'none';
+        }
+
+        function recalcOrderProfit() {
+            const p = productsData[activeProductId];
+            if (!p) return;
+            const wholesale = getWholesalePrice(p);
+            const qty = Math.max(1, parseInt(document.getElementById('ofQty').value || '1', 10));
+            const sellPerUnit = Number(document.getElementById('ofSellPrice').value || 0);
+            const delivery = Number(shopSettings.deliveryCharge || 60);
+
+            const wholesaleTotal = wholesale * qty;
+            const sellingTotal = sellPerUnit * qty;
+            const profit = sellingTotal - wholesaleTotal;
+            const custTotal = sellingTotal + delivery;
+
+            const box = document.getElementById('ofProfitBox');
+            if (sellPerUnit < wholesale) {
+                box.style.background = '#fee2e2';
+                box.style.borderColor = '#f87171';
+                box.innerHTML = `<strong style="color:#991b1b;">⚠️ বিক্রয়মূল্য রিসেলার দাম (৳${wholesale})-এর চেয়ে কম হতে পারবে না!</strong>`;
+            } else {
+                box.style.background = 'linear-gradient(135deg, #ecfdf5, #d1fae5)';
+                box.style.borderColor = '#34d399';
+                box.innerHTML = `
+                    <div style="display:flex; justify-content:space-between;"><span>পাইকারি মোট (${qty} পিস):</span><strong>৳${wholesaleTotal}</strong></div>
+                    <div style="display:flex; justify-content:space-between;"><span>কাস্টমার বিল (ডেলিভারি ৳${delivery} সহ):</span><strong>৳${custTotal}</strong></div>
+                    <div style="display:flex; justify-content:space-between; border-top:1px dashed #10b981; margin-top:6px; padding-top:6px; font-size:15px; color:#065f46;">
+                        <span><strong>আপনার নিট লাভ (Delivered হলে):</strong></span><strong>+৳${profit}</strong>
+                    </div>
+                `;
+            }
+        }
+
+        async function submitResellerOrder() {
+            const p = productsData[activeProductId];
+            if (!p) return;
+            const wholesale = getWholesalePrice(p);
+            const qty = Math.max(1, parseInt(document.getElementById('ofQty').value || '1', 10));
+            const sellPerUnit = Number(document.getElementById('ofSellPrice').value || 0);
+            const custName = document.getElementById('ofCustName').value.trim();
+            const custMobile = document.getElementById('ofCustMobile').value.trim();
+            const village = document.getElementById('ofVillage').value.trim();
+            const thana = document.getElementById('ofThana').value.trim();
+            const district = document.getElementById('ofDistrict').value.trim();
+            const payMethod = document.getElementById('ofPayMethod').value;
+            const trxId = document.getElementById('ofTrxId').value.trim();
+            const note = document.getElementById('ofNote').value.trim();
+            const delivery = Number(shopSettings.deliveryCharge || 60);
+
+            if (sellPerUnit < wholesale) return showToast(`বিক্রয়মূল্য কমপক্ষে ৳${wholesale} হতে হবে`, 'error');
+            if (!custName || !/^01[3-9]\d{8}$/.test(custMobile) || !village || !thana || !district) {
+                return showToast('কাস্টমারের নাম, ১১ ডিজিট মোবাইল ও সম্পূর্ণ ঠিকানা দিন', 'error');
+            }
+            if ((payMethod === 'bKash_Advance' || payMethod === 'Nagad_Advance') && !trxId) {
+                return showToast('অ্যাডভান্স পেমেন্টের TrxID লিখুন', 'error');
+            }
+            if (payMethod === 'Wallet_Delivery' && Number(currentReseller.walletBalance || 0) < delivery) {
+                return showToast(`ওয়ালেটে পর্যাপ্ত ব্যালেন্স নেই (প্রয়োজন ৳${delivery})`, 'error');
+            }
+
+            const btn = document.getElementById('ofSubmitBtn');
+            btn.disabled = true;
+
+            const wholesaleTotal = wholesale * qty;
+            const sellingTotal = sellPerUnit * qty;
+            const resellerProfit = sellingTotal - wholesaleTotal;
+            const total = sellingTotal + delivery;
+            const orderId = 'RSL-' + Date.now().toString().slice(-6);
+            const code = getProductCode(activeProductId, p);
+
+            const orderObj = {
+                orderId,
+                orderSource: 'reseller',
+                resellerMobile: currentResellerMobile,
+                resellerName: currentReseller.name,
+                resellerShopName: currentReseller.shopName,
+                userMobile: custMobile,
+                contactMobile: custMobile,
+                customerName: custName,
+                village, thana, district,
+                address: `গ্রাম: ${village}, থানা: ${thana}, জেলা: ${district}`,
+                items: [{
+                    id: activeProductId,
+                    code,
+                    name: p.name,
+                    price: sellPerUnit,
+                    wholesalePrice: wholesale,
+                    image: getProductImages(p)[0],
+                    qty
+                }],
+                wholesaleTotal,
+                sellingTotal,
+                resellerProfit,
+                profitCredited: false,
+                subtotal: sellingTotal,
+                deliveryCharge: delivery,
+                total,
+                paymentMethod: payMethod,
+                trxId: trxId || '',
+                note,
+                status: 'Pending',
+                createdAt: Date.now()
+            };
+
+            try {
+                await restSet(`orders/${orderId}`, orderObj);
+
+                // If delivery charge paid via wallet, deduct immediately & log
+                if (payMethod === 'Wallet_Delivery') {
+                    const newBal = Math.max(0, Number(currentReseller.walletBalance || 0) - delivery);
+                    await restUpdate(`resellers/${currentResellerMobile}`, { walletBalance: newBal });
+                    await restPush(`resellerWalletLogs/${currentResellerMobile}`, {
+                        type: 'delivery_deduct',
+                        amount: -delivery,
+                        note: `অর্ডার #${orderId}-এর ডেলিভারি চার্জ`,
+                        timestamp: Date.now()
+                    });
+                    currentReseller.walletBalance = newBal;
+                }
+
+                resellerOrders.unshift({ key: orderId, ...orderObj });
+                closeModal('orderFormModal');
+                showToast(`অর্ডার #${orderId} সফলভাবে জমা হয়েছে! (লাভ: ৳${resellerProfit})`, 'success');
+                loadResellerActivityData();
+                switchView('orders');
+            } catch (e) {
+                showToast('অর্ডার জমা দিতে সমস্যা হয়েছে!', 'error');
+            } finally {
+                btn.disabled = false;
+            }
+        }
+
+        // ============================================================
+        // 11. MY ORDERS & WHITE-LABEL INVOICE (RESELLER SHOP NAME)
+        // ============================================================
+        function setOrderFilter(st, el) {
+            selectedOrderFilter = st;
+            document.querySelectorAll('#orderStatusFilter .cat-pill').forEach(b => b.classList.remove('active'));
+            if (el) el.classList.add('active');
+            renderResellerOrders();
+        }
+
+        function renderResellerOrders() {
+            const box = document.getElementById('resellerOrdersList');
+            const filtered = resellerOrders.filter(o => selectedOrderFilter === 'all' || (o.status || 'Pending') === selectedOrderFilter);
+            document.getElementById('ordersCountBadge').innerText = `${filtered.length}টি`;
+
+            if (filtered.length === 0) {
+                box.innerHTML = `<div class="empty-box"><i class="fas fa-box-open"></i>এই তালিকায় কোনো অর্ডার নেই।</div>`;
+                return;
+            }
+
+            box.innerHTML = filtered.map((o, idx) => {
+                const itemsTxt = (o.items || []).map(i => `${escapeHtml(i.name)} [${escapeHtml(i.code || '-')}] ×${i.qty}`).join(', ');
+                const st = o.status || 'Pending';
+                return `
+                    <div class="list-card">
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+                            <strong>#${escapeHtml(o.orderId)}</strong>
+                            <span class="status-pill st-${escapeHtml(st)}">${escapeHtml(st)}</span>
+                        </div>
+                        <div style="font-size:13px; margin-bottom:4px;"><strong>${itemsTxt}</strong></div>
+                        <div style="font-size:12px; color:var(--muted); line-height:1.5;">
+                            ক্রেতা: ${escapeHtml(o.customerName)} (${escapeHtml(o.contactMobile)})<br>
+                            ঠিকানা: ${escapeHtml(o.address)}<br>
+                            ${o.note ? `নোট: ${escapeHtml(o.note)}<br>` : ''}
+                            তারিখ: ${formatDate(o.createdAt)}
+                        </div>
+                        <div style="display:flex; justify-content:space-between; align-items:center; border-top:1px solid var(--border); margin-top:8px; padding-top:8px; flex-wrap:wrap; gap:6px;">
+                            <div style="font-size:13px;">
+                                কাস্টমার বিল: <strong>৳${o.total}</strong> |
+                                <span style="color:#059669; font-weight:700;">লাভ: ৳${o.resellerProfit || 0} ${o.profitCredited ? '✓ জমা' : ''}</span>
+                            </div>
+                            <button class="btn btn-outline btn-sm" onclick="downloadWhiteLabelMemo('${o.orderId}')">
+                                <i class="fas fa-file-invoice"></i> শপ মেমো
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // White-Label Memo: Shows Reseller's Own Shop Name & Customer Price ONLY
+        async function downloadWhiteLabelMemo(orderId) {
+            const o = resellerOrders.find(x => x.orderId === orderId);
+            if (!o) return;
+            const area = document.getElementById('offscreenRender');
+            const rows = (o.items || []).map(i => `
+                <tr><td>${escapeHtml(i.name)}</td><td>${i.qty}</td><td>৳${i.price * i.qty}</td></tr>
+            `).join('');
+
+            area.innerHTML = `
+                <div class="memo-frame">
+                    <div class="memo-inner">
+                        <div style="text-align:center; border-bottom:2px dashed #cbd5e1; padding-bottom:10px; margin-bottom:10px;">
+                            <h2 style="font-size:21px; color:#4f46e5; text-transform:uppercase;">${escapeHtml(o.resellerShopName || currentReseller.shopName)}</h2>
+                            <div style="font-size:12px; color:#475569;">ক্যাশ মেমো / অর্ডার ইনভয়েস</div>
+                            <div style="font-size:12px; margin-top:4px;"><strong>অর্ডার আইডি:</strong> ${escapeHtml(o.orderId)} | ${formatDate(o.createdAt)}</div>
+                        </div>
+                        <div style="font-size:13px; line-height:1.5; margin-bottom:8px;">
+                            <div><strong>ক্রেতার নাম:</strong> ${escapeHtml(o.customerName)}</div>
+                            <div><strong>মোবাইল:</strong> ${escapeHtml(o.contactMobile)}</div>
+                            <div><strong>ঠিকানা:</strong> ${escapeHtml(o.address)}</div>
+                        </div>
+                        <table class="memo-table">
+                            <thead><tr><th>পণ্য</th><th>পরিমাণ</th><th>মূল্য</th></tr></thead>
+                            <tbody>${rows}</tbody>
+                        </table>
+                        <div style="border-top:2px dashed #cbd5e1; padding-top:8px; font-size:14px;">
+                            <div style="display:flex; justify-content:space-between;"><span>সাবটোটাল:</span><span>৳${o.subtotal}</span></div>
+                            <div style="display:flex; justify-content:space-between;"><span>ডেলিভারি চার্জ:</span><span>৳${o.deliveryCharge}</span></div>
+                            <div style="display:flex; justify-content:space-between; font-weight:800; font-size:16px; color:#4f46e5; margin-top:5px;">
+                                <span>সর্বমোট পরিশোধযোগ্য:</span><span>৳${o.total}</span>
+                            </div>
+                        </div>
+                        <div style="text-align:center; font-size:11px; color:#64748b; margin-top:12px;">
+                            ${escapeHtml(o.resellerShopName || currentReseller.shopName)} থেকে কেনাকাটার জন্য ধন্যবাদ!
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            try {
+                const canvas = await html2canvas(area.firstElementChild, { scale: 2, backgroundColor: '#ffffff' });
+                const imgData = canvas.toDataURL('image/jpeg', 0.95);
+                document.getElementById('pdModalTitle').innerHTML = '<i class="fas fa-file-invoice"></i> আপনার শপের কাস্টমার মেমো';
+                document.getElementById('pdImg').src = imgData;
+                document.getElementById('pdDownloadBtn').onclick = () => {
+                    const a = document.createElement('a');
+                    a.download = `Memo_${o.orderId}.jpg`;
+                    a.href = imgData;
+                    a.click();
+                };
+                openModal('previewDownloadModal');
+            } catch (e) {
+                showToast('মেমো তৈরি করা যায়নি', 'error');
+            }
+        }
+
+        // ============================================================
+        // 12. VERIFIED RESELLER ID CARD (JPG DOWNLOAD)
+        // ============================================================
+        async function downloadVerifiedIdCard() {
+            const area = document.getElementById('offscreenRender');
+            const avatar = currentReseller.photoUrl || 'https://cdn-icons-png.flaticon.com/512/149/149071.png';
+            area.innerHTML = `
+                <div class="id-card-frame">
+                    <div style="font-size:11px; letter-spacing:1.4px; color:#a5b4fc; font-weight:700;">OFFICIAL VERIFIED PARTNER</div>
+                    <h2 style="font-family:'Poppins',sans-serif; font-size:21px; margin:3px 0 8px;">BD UNIQUE BAZAR</h2>
+                    <img class="id-card-avatar" src="${escapeHtml(avatar)}" crossorigin="anonymous">
+                    <h3 style="font-size:20px; margin-top:4px;">${escapeHtml(currentReseller.name)}</h3>
+                    <div style="font-size:13px; color:#c7d2fe; margin-bottom:10px;">শপ: ${escapeHtml(currentReseller.shopName)}</div>
+                    <div style="background:rgba(255,255,255,0.12); border-radius:12px; padding:10px; font-size:13px; text-align:left; line-height:1.65;">
+                        <div><strong>রিসেলার কোড:</strong> ${escapeHtml(currentReseller.refCode)}</div>
+                        <div><strong>মোবাইল:</strong> ${escapeHtml(currentReseller.mobile)}</div>
+                        <div><strong>এলাকা:</strong> ${escapeHtml(currentReseller.thana)}, ${escapeHtml(currentReseller.district)}</div>
+                        <div><strong>স্ট্যাটাস:</strong> <span style="color:#34d399; font-weight:700;">✓ KYC VERIFIED</span></div>
+                    </div>
+                </div>
+            `;
+            try {
+                const canvas = await html2canvas(area.firstElementChild, { scale: 2, useCORS: true, backgroundColor: null });
+                const imgData = canvas.toDataURL('image/jpeg', 0.95);
+                document.getElementById('pdModalTitle').innerHTML = '<i class="fas fa-id-card"></i> অফিশিয়াল রিসেলার আইডি কার্ড';
+                document.getElementById('pdImg').src = imgData;
+                document.getElementById('pdDownloadBtn').onclick = () => {
+                    const a = document.createElement('a');
+                    a.download = `Reseller_ID_${currentReseller.refCode}.jpg`;
+                    a.href = imgData;
+                    a.click();
+                };
+                openModal('previewDownloadModal');
+            } catch (e) {
+                showToast('আইডি কার্ড তৈরি করতে সমস্যা হয়েছে', 'error');
+            }
+        }
+
+        // ============================================================
+        // 13. WALLET WITHDRAWAL, REFERRALS & PASSBOOK
+        // ============================================================
+        function renderWalletSection() {
+            // Withdraw History
+            const wdBox = document.getElementById('withdrawHistoryList');
+            if (resellerWithdraws.length === 0) {
+                wdBox.innerHTML = `<div class="empty-box" style="padding:18px;">কোনো উইথড্র রিকোয়েস্ট নেই।</div>`;
+            } else {
+                wdBox.innerHTML = resellerWithdraws.map(w => `
+                    <div class="list-card">
+                        <div style="display:flex; justify-content:space-between; align-items:center;">
+                            <strong>৳${w.amount} (${escapeHtml(w.method)}: ${escapeHtml(w.accountNo)})</strong>
+                            <span class="status-pill st-${escapeHtml(w.status || 'Pending')}">${escapeHtml(w.status || 'Pending')}</span>
+                        </div>
+                        <div style="font-size:12px; color:var(--muted); margin-top:4px;">
+                            ${formatDate(w.createdAt)} ${w.adminTrxId ? `• TrxID: <strong>${escapeHtml(w.adminTrxId)}</strong>` : ''}
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            // My Referrals
+            const refBox = document.getElementById('myReferralsList');
+            if (myReferrals.length === 0) {
+                refBox.innerHTML = `<div class="empty-box" style="padding:18px;">এখনো কেউ আপনার রেফারে যুক্ত হয়নি। কোড শেয়ার করে ৳${shopSettings.resellerRefBonus ?? 70} করে আয় করুন!</div>`;
+            } else {
+                refBox.innerHTML = myReferrals.map(r => `
+                    <div class="list-card" style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+                        <div>
+                            <strong style="font-size:14px;">${escapeHtml(r.name)} (${escapeHtml(r.shopName)})</strong>
+                            <div style="font-size:12px; color:var(--muted);">${escapeHtml(r.mobile)} • ${formatDate(r.createdAt)}</div>
+                        </div>
+                        <div style="text-align:right;">
+                            <span class="status-pill st-${escapeHtml(r.status)}">${escapeHtml(r.status)}</span>
+                            <div style="font-size:11px; font-weight:700; color:${r.referralBonusPaid ? '#059669' : '#d97706'}; margin-top:3px;">
+                                ${r.referralBonusPaid ? `+৳${shopSettings.resellerRefBonus ?? 70} জমা হয়েছে` : 'অ্যাপ্রুভের অপেক্ষায়'}
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            // Passbook Logs
+            const pbBox = document.getElementById('walletPassbookList');
+            if (resellerPassbook.length === 0) {
+                pbBox.innerHTML = `<div class="empty-box" style="padding:18px;">এখনো কোনো লেনদেন হয়নি।</div>`;
+            } else {
+                pbBox.innerHTML = resellerPassbook.map(l => {
+                    const isPos = Number(l.amount) >= 0;
+                    return `
+                        <div class="list-card" style="display:flex; justify-content:space-between; align-items:center;">
+                            <div>
+                                <div style="font-size:13px; font-weight:700;">${escapeHtml(l.note || l.type)}</div>
+                                <div style="font-size:11px; color:var(--muted);">${formatDate(l.timestamp)}</div>
+                            </div>
+                            <strong style="font-size:15px; color:${isPos ? '#059669' : '#dc2626'};">${isPos ? '+' : ''}৳${l.amount}</strong>
+                        </div>
+                    `;
+                }).join('');
+            }
+        }
+
+        async function submitWithdrawRequest() {
+            const method = document.getElementById('wdMethod').value;
+            const amount = Number(document.getElementById('wdAmount').value);
+            const accountNo = document.getElementById('wdAccount').value.trim();
+            const minWd = Number(shopSettings.resellerMinWithdraw ?? 200);
+            const avail = Number(currentReseller.walletBalance || 0);
+
+            const hasPending = resellerWithdraws.some(w => (w.status || 'Pending') === 'Pending');
+            if (hasPending) return showToast('আপনার একটি উইথড্র রিকোয়েস্ট ইতিমধ্যে পেন্ডিং আছে!', 'error');
+            if (!amount || amount < minWd) return showToast(`সর্বনিম্ন ৳${minWd} উত্তোলন করা যাবে`, 'error');
+            if (amount > avail) return showToast('আপনার ওয়ালেটে পর্যাপ্ত ব্যালেন্স নেই!', 'error');
+            if (!/^01[3-9]\d{8}$/.test(accountNo)) return showToast('সঠিক ১১ ডিজিটের মোবাইল নম্বর দিন', 'error');
+
+            const btn = document.getElementById('wdSubmitBtn');
+            btn.disabled = true;
+            try {
+                const reqId = 'WD-' + Date.now().toString().slice(-6);
+                const newBal = avail - amount;
+                await restSet(`resellerWithdrawals/${reqId}`, {
+                    reqId,
+                    mobile: currentResellerMobile,
+                    resellerName: currentReseller.name,
+                    shopName: currentReseller.shopName,
+                    method,
+                    accountNo,
+                    amount,
+                    status: 'Pending',
+                    adminTrxId: '',
+                    createdAt: Date.now()
+                });
+                await restUpdate(`resellers/${currentResellerMobile}`, { walletBalance: newBal });
+                await restPush(`resellerWalletLogs/${currentResellerMobile}`, {
+                    type: 'withdraw',
+                    amount: -amount,
+                    note: `উইথড্র রিকোয়েস্ট #${reqId} (${method})`,
+                    timestamp: Date.now()
+                });
+
+                document.getElementById('wdAmount').value = '';
+                showToast(`৳${amount} উইথড্র রিকোয়েস্ট পাঠানো হয়েছে!`, 'success');
+                await loadResellerActivityData();
+            } catch (e) {
+                showToast('রিকোয়েস্ট পাঠানো যায়নি!', 'error');
+            } finally {
+                btn.disabled = false;
+            }
+        }
+
+        // ============================================================
+        // 14. PROFILE UPDATE
+        // ============================================================
+        async function updateResellerProfile() {
+            const shopName = document.getElementById('profShopName').value.trim();
+            const payMethod = document.getElementById('profPayMethod').value;
+            const payAccount = document.getElementById('profPayAccount').value.trim();
+            const village = document.getElementById('profVillage').value.trim();
+            const thana = document.getElementById('profThana').value.trim();
+            const district = document.getElementById('profDistrict').value.trim();
+            if (!shopName || !/^01[3-9]\d{8}$/.test(payAccount) || !village || !thana || !district) {
+                return showToast('সব তথ্য সঠিকভাবে পূরণ করুন', 'error');
+            }
+            try {
+                await restUpdate(`resellers/${currentResellerMobile}`, {
+                    shopName, payMethod, payAccount, village, thana, district,
+                    address: `গ্রাম: ${village}, থানা: ${thana}, জেলা: ${district}`
+                });
+                currentReseller = { ...currentReseller, shopName, payMethod, payAccount, village, thana, district };
+                populateResellerUI();
+                showToast('রিসেলার প্রোফাইল আপডেট হয়েছে!', 'success');
+            } catch (e) {
+                showToast('আপডেট করা যায়নি!', 'error');
+            }
+        }
+
+        // ============================================================
+        // 15. NOTIFICATIONS & ON-DEMAND LIVE SUPPORT CHAT
+        // ============================================================
+        function getAllNotifs() {
+            const list = [];
+            for (const [id, n] of Object.entries(globalNotifs)) {
+                list.push({ id, scope: 'global', ...n, isRead: seenGlobalIds.includes(id) });
+            }
+            for (const [id, n] of Object.entries(resellerNotifs)) {
+                list.push({ id, scope: 'reseller', ...n, isRead: Boolean(n.read) });
+            }
+            return list.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
+        }
+
+        function updateNotifBadge() {
+            const unread = getAllNotifs().filter(n => !n.isRead).length;
+            const b = document.getElementById('notifBadge');
+            b.innerText = unread > 9 ? '9+' : unread;
+            b.style.display = unread > 0 ? 'flex' : 'none';
+        }
+
+        function openNotificationsModal() {
+            const list = getAllNotifs();
+            const box = document.getElementById('notifListBody');
+            if (list.length === 0) {
+                box.innerHTML = `<div class="empty-box"><i class="fas fa-bell-slash"></i>কোনো নোটিফিকেশন নেই।</div>`;
+            } else {
+                box.innerHTML = list.map(n => `
+                    <div class="list-card" style="${n.isRead ? '' : 'background:#eef2ff; border-color:#c7d2fe;'}">
+                        <strong style="font-size:14px;">${n.scope === 'global' ? '📢 ' : '🎉 '}${escapeHtml(n.title)}</strong>
+                        <div style="font-size:13px; color:#475569; margin-top:2px;">${escapeHtml(n.message)}</div>
+                        <div style="font-size:11px; color:#94a3b8; margin-top:4px;">${formatDate(n.timestamp)}</div>
+                    </div>
+                `).join('');
+            }
+            openModal('notifModal');
+            for (const n of list) {
+                if (!n.isRead) {
+                    if (n.scope === 'global') seenGlobalIds.push(n.id);
+                    else {
+                        n.read = true;
+                        restUpdate(`notifications/resellers/${currentResellerMobile}/${n.id}`, { read: true }).catch(() => {});
+                    }
+                }
+            }
+            localStorage.setItem('bdUniqueResellerSeenNotifs', JSON.stringify(seenGlobalIds));
+            updateNotifBadge();
+        }
+
+        // On-Demand Live Chat (uses chats/{mobile} with [রিসেলার] tag so admin.html sees it instantly)
+        function openChatModal(prefill = '') {
+            if (!currentResellerMobile) return;
+            if (prefill) document.getElementById('chatInput').value = prefill;
+            openModal('chatModal');
+
+            fbDb.goOnline();
+            if (chatRef && chatHandler) chatRef.off('value', chatHandler);
+            chatRef = fbDb.ref(`chats/${currentResellerMobile}/messages`);
+            chatHandler = (snap) => {
+                const box = document.getElementById('chatMsgsBox');
+                box.innerHTML = '';
+                const arr = Object.values(snap.val() || {}).sort((a, b) => (a.timestamp || 0) - (b.timestamp || 0));
+                if (arr.length === 0) {
+                    box.innerHTML = `<div class="msg-b msg-adm">আসসালামু আলাইকুম! BD UNIQUE BAZAR রিসেলার সাপোর্টে স্বাগতম। যেকোনো প্রশ্ন বা পণ্যের কোড লিখুন।</div>`;
+                    return;
+                }
+                arr.forEach(m => {
+                    const div = document.createElement('div');
+                    div.className = `msg-b ${m.sender === 'customer' ? 'msg-me' : 'msg-adm'}`;
+                    div.innerHTML = `
+                        ${m.imageUrl ? `<img src="${escapeHtml(m.imageUrl)}" class="msg-img" onclick="window.open('${escapeHtml(m.imageUrl)}','_blank')">` : ''}
+                        ${m.text ? `<div>${escapeHtml(m.text)}</div>` : ''}
+                        <span class="msg-t">${formatDate(m.timestamp)}</span>
+                    `;
+                    box.appendChild(div);
+                });
+                box.scrollTop = box.scrollHeight;
+            };
+            chatRef.on('value', chatHandler);
+        }
+
+        function closeChatModal() {
+            if (chatRef && chatHandler) { chatRef.off('value', chatHandler); chatRef = null; chatHandler = null; }
+            fbDb.goOffline();
+            closeModal('chatModal');
+        }
+
+        async function sendResellerChatMsg() {
+            const inp = document.getElementById('chatInput');
+            const text = inp.value.trim();
+            if (!text || !currentResellerMobile) return;
+            inp.value = '';
+            const now = Date.now();
+            await fbDb.ref(`chats/${currentResellerMobile}/messages`).push({ sender: 'customer', text, timestamp: now });
+            await fbDb.ref(`chats/${currentResellerMobile}/meta`).update({
+                customerMobile: currentResellerMobile,
+                customerName: `[রিসেলার] ${currentReseller?.name || currentResellerMobile}`,
+                lastMessage: text,
+                lastTime: now,
+                unreadAdmin: true
+            });
+        }
+
+        async function sendResellerChatImg(input) {
+            const file = input.files[0];
+            if (!file || !currentResellerMobile) return;
+            input.value = '';
+            try {
+                showToast('ছবি আপলোড হচ্ছে...', 'info');
+                const imageUrl = await uploadToImgBB(file, 900);
+                const now = Date.now();
+                await fbDb.ref(`chats/${currentResellerMobile}/messages`).push({ sender: 'customer', imageUrl, text: '', timestamp: now });
+                await fbDb.ref(`chats/${currentResellerMobile}/meta`).update({
+                    customerMobile: currentResellerMobile,
+                    customerName: `[রিসেলার] ${currentReseller?.name || currentResellerMobile}`,
+                    lastMessage: '📷 একটি ছবি পাঠিয়েছেন',
+                    lastTime: now,
+                    unreadAdmin: true
+                });
+            } catch (e) {
+                showToast('ছবি পাঠানো যায়নি!', 'error');
+            }
+        }
+
+        document.getElementById('chatInput').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') sendResellerChatMsg();
+        });
+
+        // Boot
+        initResellerApp();
+    </script>
+</body>
+</html>

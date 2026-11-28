@@ -321,7 +321,7 @@
         .wallet-cta-btn.recharge { background: #10b981; color: #fff; }
         .wallet-cta-btn.outline { background: rgba(255,255,255,0.16); color: #fff; border: 1px solid rgba(255,255,255,0.3); }
 
-        /* Referral & ntfy Banner */
+        /* Referral Banner */
         .ref-card {
             background: #fff;
             border: 1.5px solid #c7d2fe;
@@ -342,19 +342,6 @@
             margin: 10px 0;
         }
         .ref-code-val { font-family: 'Poppins', sans-serif; font-size: 17px; font-weight: 800; color: var(--primary-dark); letter-spacing: 0.8px; }
-
-        .ntfy-banner {
-            background: linear-gradient(135deg, #ecfeff, #cffafe);
-            border: 1.5px solid #67e8f9;
-            border-radius: var(--radius);
-            padding: 13px 15px;
-            margin-bottom: 14px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 10px;
-            flex-wrap: wrap;
-        }
 
         /* Cards, Forms & Buttons */
         .panel-card {
@@ -402,6 +389,40 @@
         }
         .form-control:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.12); }
         .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+        /* Profile Avatar Uploader */
+        .prof-avatar-wrap {
+            position: relative;
+            width: 68px;
+            height: 68px;
+            flex-shrink: 0;
+            cursor: pointer;
+            display: block;
+        }
+        .prof-avatar-wrap img {
+            width: 68px;
+            height: 68px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2.5px solid var(--primary);
+            background: #f8fafc;
+        }
+        .prof-cam-badge {
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: #fff;
+            font-size: 11px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid #fff;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+        }
 
         /* Search & Category Pills */
         .search-bar {
@@ -508,7 +529,7 @@
         .p-market { font-size: 11px; color: var(--muted); }
         .p-profit-hint { font-size: 11px; font-weight: 700; color: #059669; }
 
-        /* Multi-Photo Upload Strip for Reseller Product Upload */
+        /* Multi-Photo Upload Strip */
         .upload-preview-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
         .up-thumb {
             position: relative;
@@ -968,18 +989,6 @@
                     </div>
                 </div>
 
-                <!-- ntfy Live Push Alert Banner -->
-                <div class="ntfy-banner">
-                    <div style="font-size:12px; color:#0e7490; line-height:1.5;">
-                        <strong><i class="fas fa-bell"></i> ntfy লাইভ পুশ নোটিফিকেশন কানেক্টেড</strong><br>
-                        সাবস্ক্রাইব আইডি: <code style="background:#fff; padding:2px 6px; border-radius:5px; font-weight:800; color:#155e75;" id="ntfyTopicLabel">bduniquebazar_reseller</code>
-                    </div>
-                    <div style="display:flex; gap:6px;">
-                        <button class="btn btn-outline btn-sm" onclick="copyNtfyTopic()"><i class="fas fa-copy"></i> আইডি কপি</button>
-                        <a id="ntfyDirectLink" href="https://ntfy.sh/bduniquebazar_reseller" target="_blank" class="btn btn-primary btn-sm" style="text-decoration:none;"><i class="fas fa-arrow-up-right-from-square"></i> ntfy ওপেন</a>
-                    </div>
-                </div>
-
                 <!-- Referral Card -->
                 <div class="ref-card">
                     <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
@@ -1008,7 +1017,7 @@
                     <div style="font-size:13px; color:#475569; line-height:1.7;">
                         ১. <strong>ওয়ালেট রিচার্জ:</strong> পণ্য আপলোড করতে বা কাস্টমার অর্ডার সাবমিট করতে আপনার ওয়ালেটে পর্যাপ্ত ব্যালেন্স রিচার্জ করে রাখুন।<br>
                         ২. <strong>নিজের পণ্য আপলোড (নতুন/পুরাতন):</strong> <strong>আপলোড</strong> ট্যাব থেকে নতুন বা পুরাতন পণ্য (প্রয়োজনে নতুন ক্যাটাগরি যুক্ত করে) আপলোড দিলে অ্যাডমিন অ্যাপ্রুভ করার পর তা মূল কাস্টমার ওয়েবসাইটে শো করবে এবং অন্য রিসেলাররাও বিক্রি করতে পারবে।<br>
-                        ৩. <strong>২% বিক্রয় কমিশন:</strong> আপনার আপলোড করা পণ্য বিক্রি হয়ে Delivered হলে বিক্রয়মূল্যের উপর <strong><span id="guideCommPct">2</span>% কমিশন</strong> আপনার ওয়ালেট থেকে কাটা হবে।<br>
+                        ৩. <strong>২% বিক্রয় কমিশন:</strong> আপনার আপলোড করা পণ্য মূল সাইট বা রিসেলার যেখান থেকেই বিক্রি হয়ে Delivered হলে বিক্রয়মূল্যের উপর <strong><span id="guideCommPct">2</span>% কমিশন</strong> আপনার ওয়ালেট থেকে কাটা হবে।<br>
                         ৪. <strong>অগ্রিম কুরিয়ার চার্জ:</strong> কাস্টমার অর্ডার নেওয়ার সময় কাস্টমারের কাছ থেকে অগ্রিম ডেলিভারি চার্জ নিন—অর্ডার সাবমিটের সময় আর কোনো <code>TrxID</code> দিতে হবে না, ডেলিভারি চার্জ সরাসরি আপনার ওয়ালেট থেকে কাটা হবে!
                     </div>
                 </div>
@@ -1024,7 +1033,7 @@
                 <div class="product-grid" id="resellerProductGrid"></div>
             </section>
 
-            <!-- VIEW 3: MY PRODUCT UPLOADS (NEW & USED + NEW CATEGORY CREATION) -->
+            <!-- VIEW 3: MY PRODUCT UPLOADS (NEW & USED + EDIT & REMOVE) -->
             <section class="view-sec" id="view-my-products">
                 <div class="panel-card">
                     <div class="panel-title">
@@ -1105,7 +1114,7 @@
                     </button>
                 </div>
 
-                <!-- My Uploaded Products List -->
+                <!-- My Uploaded Products List (With Edit & Remove Buttons) -->
                 <div class="panel-card">
                     <div class="panel-title">
                         <span><i class="fas fa-boxes-stacked" style="color:var(--primary);"></i> আমার আপলোড করা পণ্যসমূহ</span>
@@ -1236,7 +1245,7 @@
                 </div>
             </section>
 
-            <!-- VIEW 6: PROFILE & SETTINGS -->
+            <!-- VIEW 6: PROFILE & SETTINGS (WITH PROFILE PHOTO CHANGE) -->
             <section class="view-sec" id="view-profile">
                 <div class="panel-card">
                     <div class="panel-title">
@@ -1244,11 +1253,18 @@
                         <button class="btn btn-primary btn-sm" onclick="downloadVerifiedIdCard()"><i class="fas fa-id-card"></i> আইডি কার্ড</button>
                     </div>
                     <div style="display:flex; align-items:center; gap:12px; margin-bottom:14px;">
-                        <img id="profAvatar" src="https://cdn-icons-png.flaticon.com/512/149/149071.png" style="width:60px; height:60px; border-radius:50%; object-fit:cover; border:2px solid var(--primary);">
-                        <div>
-                            <strong id="profNameHeader" style="font-size:16px;"></strong>
+                        <label class="prof-avatar-wrap" title="প্রোফাইল ছবি পরিবর্তন করুন">
+                            <img id="profAvatar" src="https://cdn-icons-png.flaticon.com/512/149/149071.png" alt="Avatar">
+                            <span class="prof-cam-badge"><i class="fas fa-camera"></i></span>
+                            <input type="file" id="profAvatarInput" accept="image/*" style="display:none;" onchange="handleProfileAvatarChange(this)">
+                        </label>
+                        <div style="flex:1; min-width:0;">
+                            <strong id="profNameHeader" style="font-size:16px; display:block;"></strong>
                             <div id="profRefHeader" style="font-size:12px; color:var(--primary); font-weight:700;"></div>
                             <div id="profKycHeader" style="font-size:12px; color:#059669; font-weight:600;"></div>
+                            <button type="button" class="btn btn-outline btn-sm" style="margin-top:5px; padding:3px 9px; font-size:11px;" onclick="document.getElementById('profAvatarInput').click()">
+                                <i class="fas fa-camera"></i> ছবি পরিবর্তন করুন
+                            </button>
                         </div>
                     </div>
                     <div class="form-group">
@@ -1289,7 +1305,7 @@
                         <i class="fas fa-sign-out-alt"></i> লগআউট করুন
                     </button>
                 </div>
-                <div style="text-align:center; font-size:11px; color:#94a3b8;" id="versionFoot">BD UNIQUE BAZAR RESELLER • v2.1.0</div>
+                <div style="text-align:center; font-size:11px; color:#94a3b8;" id="versionFoot">BD UNIQUE BAZAR RESELLER • v2.2.0</div>
             </section>
         </main>
 
@@ -1366,7 +1382,84 @@
         </div>
     </div>
 
-    <!-- 2. Reseller Order Placement Modal (Advance Courier Deducted from Wallet — NO TrxID Needed!) -->
+    <!-- 2. Edit Uploaded Product Modal -->
+    <div class="modal-overlay" id="editSubModal">
+        <div class="modal-sheet">
+            <div class="modal-head">
+                <h3><i class="fas fa-pen-to-square" style="color:var(--primary);"></i> আপলোড করা পণ্য এডিট করুন</h3>
+                <button class="close-btn" onclick="closeModal('editSubModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <input type="hidden" id="edSubKey">
+                <div class="grid-2">
+                    <div class="form-group">
+                        <label>পণ্যের নাম *</label>
+                        <input type="text" id="edName" class="form-control">
+                    </div>
+                    <div class="form-group">
+                        <label>পণ্যের অবস্থা (Condition) *</label>
+                        <select id="edCondition" class="form-control">
+                            <option value="new">নতুন পণ্য (Brand New)</option>
+                            <option value="used">পুরাতন / ব্যবহৃত পণ্য (Used / Old)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="grid-2">
+                    <div class="form-group">
+                        <label>ক্যাটাগরি নির্বাচন করুন *</label>
+                        <select id="edCategory" class="form-control" onchange="toggleEditNewCatInput()"></select>
+                    </div>
+                    <div class="form-group">
+                        <label>স্টক সংখ্যা (পিস) *</label>
+                        <input type="number" id="edStock" class="form-control" min="1">
+                    </div>
+                </div>
+
+                <div class="form-group" id="edNewCatWrap" style="display:none; background:#eef2ff; border:1px dashed var(--primary); padding:10px; border-radius:10px;">
+                    <label style="color:var(--primary-dark);">নতুন ক্যাটাগরির নাম *</label>
+                    <input type="text" id="edNewCatName" class="form-control">
+                </div>
+
+                <div class="grid-2">
+                    <div class="form-group">
+                        <label>কাস্টমার বিক্রয়মূল্য (মূল সাইট দাম ৳) *</label>
+                        <input type="number" id="edRetailPrice" class="form-control">
+                    </div>
+                    <div class="form-group">
+                        <label>রিসেলার পাইকারি মূল্য (৳) *</label>
+                        <input type="number" id="edWholesalePrice" class="form-control">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>পণ্যের ছবি (সর্বোচ্চ ৫টি) *</label>
+                    <label class="kyc-box" style="width:100%; min-height:56px; margin-bottom:4px;">
+                        <i class="fas fa-images" style="color:var(--primary);"></i>
+                        <span id="edPhotoStatusTxt">আরও ছবি যোগ করতে ট্যাপ করুন</span>
+                        <input type="file" accept="image/*" multiple style="display:none;" onchange="handleEditSubPhotosUpload(this)">
+                    </label>
+                    <div class="upload-preview-row" id="edPhotosPreview"></div>
+                </div>
+
+                <div class="form-group">
+                    <label>ভিডিও লিংক (ঐচ্ছিক)</label>
+                    <input type="url" id="edVideoUrl" class="form-control">
+                </div>
+
+                <div class="form-group">
+                    <label>বিস্তারিত বিবরণ *</label>
+                    <textarea id="edDescription" class="form-control" rows="3"></textarea>
+                </div>
+
+                <button class="btn btn-success" id="edSaveBtn" style="width:100%; padding:12px; font-size:15px;" onclick="saveEditedSubmission()">
+                    <i class="fas fa-save"></i> পরিবর্তন সেভ করুন
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 3. Reseller Order Placement Modal (Advance Courier Deducted from Wallet — NO TrxID Needed!) -->
     <div class="modal-overlay" id="orderFormModal">
         <div class="modal-sheet">
             <div class="modal-head">
@@ -1390,7 +1483,7 @@
                 <!-- Live Profit Calculation -->
                 <div class="profit-calc-box" id="ofProfitBox"></div>
 
-                <!-- Advance Courier Charge via Wallet Box (No TrxID Required) -->
+                <!-- Advance Courier Charge via Wallet Box -->
                 <div class="wallet-courier-box" id="ofWalletCourierBox"></div>
 
                 <h4 style="font-size:14px; margin:12px 0 8px; color:var(--dark);">কাস্টমারের ডেলিভারি তথ্য</h4>
@@ -1431,18 +1524,21 @@
         </div>
     </div>
 
-    <!-- 3. Notifications Modal -->
+    <!-- 4. Notifications Modal (With Individual & Clear All Delete) -->
     <div class="modal-overlay" id="notifModal">
         <div class="modal-sheet">
             <div class="modal-head">
                 <h3><i class="fas fa-bell" style="color:var(--warning);"></i> নোটিফিকেশন</h3>
-                <button class="close-btn" onclick="closeModal('notifModal')">&times;</button>
+                <div style="display:flex; align-items:center; gap:7px;">
+                    <button class="btn btn-danger btn-sm" id="clearAllNotifsBtn" style="display:none;" onclick="clearAllNotifs()"><i class="fas fa-trash-can"></i> সব মুছুন</button>
+                    <button class="close-btn" onclick="closeModal('notifModal')">&times;</button>
+                </div>
             </div>
             <div class="modal-body" id="notifListBody"></div>
         </div>
     </div>
 
-    <!-- 4. On-Demand Support Chat Modal -->
+    <!-- 5. On-Demand Support Chat Modal -->
     <div class="modal-overlay" id="chatModal">
         <div class="modal-sheet" style="overflow:hidden;">
             <div class="modal-head">
@@ -1463,7 +1559,7 @@
         </div>
     </div>
 
-    <!-- 5. Image Preview & Download Modal (ID Card / White-Label Memo) -->
+    <!-- 6. Image Preview & Download Modal (ID Card / White-Label Memo) -->
     <div class="modal-overlay" id="previewDownloadModal">
         <div class="modal-sheet" style="max-width:450px;">
             <div class="modal-head">
@@ -1477,15 +1573,27 @@
         </div>
     </div>
 
+    <!-- 7. Confirm Action Modal -->
+    <div class="modal-overlay" id="confirmActionModal">
+        <div class="modal-sheet" style="max-width:360px; padding:20px; text-align:center;">
+            <h3 id="caTitle" style="margin-bottom:8px;">নিশ্চিত করুন</h3>
+            <p id="caText" style="font-size:14px; color:var(--muted); margin-bottom:18px;"></p>
+            <div style="display:flex; gap:10px;">
+                <button class="btn btn-outline" style="flex:1;" onclick="closeModal('confirmActionModal')">বাতিল</button>
+                <button class="btn btn-danger" style="flex:1;" id="caYesBtn">হ্যাঁ, মুছে ফেলুন</button>
+            </div>
+        </div>
+    </div>
+
     <!-- Offscreen HTML2Canvas Render Area -->
     <div id="offscreenRender"></div>
 
-    <!-- ================= RESELLER ENGINE (HIGH-TRAFFIC REST + IMGBB + NTFY) ================= -->
+    <!-- ================= RESELLER ENGINE (HIGH-TRAFFIC REST + IMGBB + SILENT NTFY) ================= -->
     <script>
         // ============================================================
         // 1. CONFIG & VERSIONING
         // ============================================================
-        const APP_VERSION = "2.1.0";
+        const APP_VERSION = "2.2.0";
         const IMGBB_API_KEY = "eddb89bbce58d882cf0a41da7af0d62d";
         const DEFAULT_NTFY_TOPIC = "bduniquebazar_reseller";
 
@@ -1511,7 +1619,7 @@
         // ============================================================
         // 2. REST API & SMART CACHE HELPERS
         // ============================================================
-        const CACHE_KEY = 'bdUniqueResellerCatalog_v21';
+        const CACHE_KEY = 'bdUniqueResellerCatalog_v22';
         const CACHE_TTL = 3 * 60 * 1000;
 
         async function restGet(path) {
@@ -1541,9 +1649,14 @@
             if (!res.ok) throw new Error('POST error');
             return await res.json();
         }
+        async function restDelete(path) {
+            const res = await fetch(`${DB_URL}/${path}.json`, { method: 'DELETE' });
+            if (!res.ok) throw new Error('DELETE error');
+            return true;
+        }
 
         // ============================================================
-        // 3. NTFY PUSH NOTIFICATION ENGINE (bduniquebazar_reseller)
+        // 3. SILENT BACKGROUND NTFY PUSH (FOR ADMIN ONLY)
         // ============================================================
         function getNtfyTopic() {
             return (shopSettings.ntfyTopic || DEFAULT_NTFY_TOPIC).trim();
@@ -1574,31 +1687,8 @@
             }
         }
 
-        // Optional live SSE listener for ntfy announcements when app is open
-        let ntfyEventSource = null;
-        function startNtfyLiveListener() {
-            const topic = getNtfyTopic();
-            if (!topic || typeof EventSource === 'undefined') return;
-            if (ntfyEventSource) ntfyEventSource.close();
-            try {
-                ntfyEventSource = new EventSource(`https://ntfy.sh/${encodeURIComponent(topic)}/sse`);
-                ntfyEventSource.onmessage = (ev) => {
-                    try {
-                        const data = JSON.parse(ev.data);
-                        if (data && data.event === 'message' && data.message) {
-                            showToast(`🔔 ${data.title || 'নোটিফিকেশন'}: ${data.message}`, 'info');
-                        }
-                    } catch (err) {}
-                };
-            } catch (e) {}
-        }
-
-        function copyNtfyTopic() {
-            copyText(getNtfyTopic(), 'ntfy সাবস্ক্রাইব আইডি কপি হয়েছে!');
-        }
-
         // ============================================================
-        // 4. IMGBB UPLOADER (KYC, Product Photos, Recharge Proof & Chat)
+        // 4. IMGBB UPLOADER (KYC, Avatar, Product Photos, Recharge & Chat)
         // ============================================================
         function compressRawBase64(file, maxWidth = 1000, quality = 0.8) {
             return new Promise((resolve, reject) => {
@@ -1667,10 +1757,12 @@
         let activeProductId = null;
         let activeProdImgs = [];
         let seenGlobalIds = JSON.parse(localStorage.getItem('bdUniqueResellerSeenNotifs') || '[]');
+        let dismissedGlobalIds = JSON.parse(localStorage.getItem('bdUniqueResellerDismissedNotifs') || '[]');
 
         // Upload Temp State
         let kycUploads = { front: '', back: '', selfie: '', payment: '' };
         let uploadedProductPhotos = [];
+        let editSubPhotos = [];
         let rechargeProofUrl = '';
 
         // Live Chat refs
@@ -1688,6 +1780,15 @@
             if (!ts) return '';
             return new Date(ts).toLocaleString('bn-BD', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
         }
+        function isNewerVersion(remote, local) {
+            const r = String(remote || '0').split('.').map(n => parseInt(n, 10) || 0);
+            const l = String(local || '0').split('.').map(n => parseInt(n, 10) || 0);
+            for (let i = 0; i < Math.max(r.length, l.length); i++) {
+                if ((r[i] || 0) > (l[i] || 0)) return true;
+                if ((r[i] || 0) < (l[i] || 0)) return false;
+            }
+            return false;
+        }
         function showToast(msg, type = 'info') {
             const w = document.getElementById('toastWrap');
             const d = document.createElement('div');
@@ -1696,6 +1797,15 @@
             d.innerHTML = `<i class="fas ${ic}"></i><span>${escapeHtml(msg)}</span>`;
             w.appendChild(d);
             setTimeout(() => d.remove(), 3500);
+        }
+        function showConfirmAction(title, text, onYes) {
+            document.getElementById('caTitle').innerText = title;
+            document.getElementById('caText').innerText = text;
+            document.getElementById('caYesBtn').onclick = () => {
+                closeModal('confirmActionModal');
+                onYes();
+            };
+            openModal('confirmActionModal');
         }
         function openModal(id) { document.getElementById(id).style.display = 'flex'; }
         function closeModal(id) { document.getElementById(id).style.display = 'none'; }
@@ -1747,7 +1857,6 @@
         async function initResellerApp() {
             document.getElementById('versionFoot').innerText = `BD UNIQUE BAZAR RESELLER • v${APP_VERSION}`;
 
-            // Detect ?ref=BUBR-XXXX from URL
             const urlRef = new URLSearchParams(window.location.search).get('ref');
             if (urlRef && urlRef.trim()) {
                 const cleanRef = urlRef.trim().toUpperCase();
@@ -1804,7 +1913,7 @@
             productsData = bundle.products || {};
             globalNotifs = bundle.globalNotifs || {};
 
-            if (shopSettings.appVersion && shopSettings.appVersion !== APP_VERSION) {
+            if (shopSettings.appVersion && isNewerVersion(shopSettings.appVersion, APP_VERSION)) {
                 document.getElementById('updateBar').style.display = 'flex';
             }
 
@@ -1816,7 +1925,6 @@
             const bonus = Number(shopSettings.resellerRefBonus ?? 70);
             const minWd = Number(shopSettings.resellerMinWithdraw ?? 200);
             const commPct = Number(shopSettings.resellerSalesCommissionPct ?? 2);
-            const topic = getNtfyTopic();
 
             document.getElementById('regFeeDisplay').innerText = fee;
             document.getElementById('regFeeDisplay2').innerText = fee;
@@ -1826,8 +1934,6 @@
             document.getElementById('minWithdrawLabel').innerText = minWd;
             document.getElementById('guideCommPct').innerText = commPct;
             document.getElementById('upCommPctLabel').innerText = commPct;
-            document.getElementById('ntfyTopicLabel').innerText = topic;
-            document.getElementById('ntfyDirectLink').href = `https://ntfy.sh/${encodeURIComponent(topic)}`;
 
             const payHtml = `
                 <div><strong>বিকাশ (Send Money):</strong> ${escapeHtml(shopSettings.bkashNumber)}
@@ -2017,7 +2123,7 @@
                     restSet(`usedKycIds/${safeIdKey}`, { mobile, idType, createdAt: Date.now() })
                 ]);
 
-                // Send ntfy notification
+                // Silent background ntfy push for Admin
                 sendNtfyPush(
                     'নতুন রিসেলার আবেদন (KYC)',
                     `নাম: ${name} (${mobile})\nশপ: ${shopName}\nফি: ৳${regFee} (${feeMethod}) | TrxID: ${feeTrxId}`,
@@ -2088,7 +2194,6 @@
                 document.getElementById('appShell').style.display = 'block';
                 populateResellerUI();
                 loadResellerActivityData();
-                startNtfyLiveListener();
             } else {
                 document.getElementById('appShell').style.display = 'none';
                 document.getElementById('statusScreen').style.display = 'flex';
@@ -2142,7 +2247,6 @@
             document.getElementById('walletAvailLabel').innerText = `ব্যালেন্স: ৳${bal}`;
             document.getElementById('walletAvailLabelTop').innerText = `ব্যালেন্স: ৳${bal}`;
 
-            // Upload wallet alert status
             const upAlert = document.getElementById('upWalletAlertBox');
             if (bal <= 0) {
                 upAlert.style.background = '#fee2e2';
@@ -2156,14 +2260,12 @@
                 upAlert.innerHTML = `<i class="fas fa-circle-check"></i> <strong>ওয়ালেট ব্যালেন্স: ৳${bal}</strong> • আপনার আপলোড করা পণ্য অ্যাপ্রুভ হলে মূল কাস্টমার সাইটে শো করবে ও অন্য রিসেলাররাও বিক্রি করতে পারবে (বিক্রিতে ${shopSettings.resellerSalesCommissionPct ?? 2}% কমিশন প্রযোজ্য)।`;
             }
 
-            // Withdraw & Recharge prefill
             document.getElementById('wdMethod').value = currentReseller.payMethod || 'bKash';
             document.getElementById('wdAccount').value = currentReseller.payAccount || currentReseller.mobile;
             if (!document.getElementById('rcSender').value) {
                 document.getElementById('rcSender').value = currentReseller.mobile;
             }
 
-            // Profile prefill
             if (currentReseller.photoUrl) document.getElementById('profAvatar').src = currentReseller.photoUrl;
             document.getElementById('profNameHeader').innerText = `${currentReseller.name} (${currentReseller.mobile})`;
             document.getElementById('profRefHeader').innerText = `রেফার কোড: ${currentReseller.refCode}`;
@@ -2269,20 +2371,23 @@
         }
 
         // ============================================================
-        // 10. RESELLER PRODUCT UPLOAD (NEW & USED + NEW CATEGORY)
+        // 10. RESELLER PRODUCT UPLOAD, EDIT & REMOVE
         // ============================================================
+        function buildCategoryOptionsHtml(selectedVal = '') {
+            let html = `<option value="">ক্যাটাগরি বাছাই করুন</option>`;
+            for (const [id, cat] of Object.entries(categoriesData)) {
+                const name = typeof cat === 'string' ? cat : (cat.name || id);
+                html += `<option value="${escapeHtml(id)}" ${selectedVal === id ? 'selected' : ''}>${escapeHtml(name)}</option>`;
+            }
+            html += `<option value="__NEW__" ${selectedVal === '__NEW__' ? 'selected' : ''}>+ নতুন ক্যাটাগরি যুক্ত করুন (তালিকায় না থাকলে)</option>`;
+            return html;
+        }
+
         function populateUploadCategories() {
             const sel = document.getElementById('upCategory');
             if (!sel) return;
             const prev = sel.value;
-            let html = `<option value="">ক্যাটাগরি বাছাই করুন</option>`;
-            for (const [id, cat] of Object.entries(categoriesData)) {
-                const name = typeof cat === 'string' ? cat : (cat.name || id);
-                html += `<option value="${escapeHtml(id)}">${escapeHtml(name)}</option>`;
-            }
-            html += `<option value="__NEW__">+ নতুন ক্যাটাগরি যুক্ত করুন (তালিকায় না থাকলে)</option>`;
-            sel.innerHTML = html;
-            if (prev) sel.value = prev;
+            sel.innerHTML = buildCategoryOptionsHtml(prev);
         }
 
         function toggleNewCategoryInput() {
@@ -2403,7 +2508,6 @@
 
                 await restSet(`resellerProductSubmissions/${subId}`, subObj);
 
-                // Push to ntfy
                 const condText = condition === 'used' ? 'পুরাতন (Used)' : 'নতুন (New)';
                 sendNtfyPush(
                     `নতুন পণ্য আপলোড (${condText})`,
@@ -2412,7 +2516,6 @@
                     'high'
                 );
 
-                // Reset form
                 document.getElementById('upName').value = '';
                 document.getElementById('upCategory').value = '';
                 document.getElementById('upNewCatName').value = '';
@@ -2451,25 +2554,234 @@
                 const st = s.status || 'Pending';
                 const condLabel = s.condition === 'used' ? 'পুরাতন (Used)' : 'নতুন (New)';
                 return `
-                    <div class="list-card" style="display:flex; gap:10px; align-items:flex-start;">
-                        <img src="${escapeHtml(s.image || (s.images && s.images[0]) || '')}" style="width:64px; height:64px; border-radius:9px; object-fit:cover; flex-shrink:0; background:#e2e8f0;">
-                        <div style="flex:1; min-width:0;">
-                            <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap;">
-                                <strong style="font-size:14px;">${escapeHtml(s.name)}</strong>
-                                <span class="status-pill st-${escapeHtml(st)}">${escapeHtml(st)}</span>
+                    <div class="list-card">
+                        <div style="display:flex; gap:10px; align-items:flex-start;">
+                            <img src="${escapeHtml(s.image || (s.images && s.images[0]) || '')}" style="width:66px; height:66px; border-radius:9px; object-fit:cover; flex-shrink:0; background:#e2e8f0;">
+                            <div style="flex:1; min-width:0;">
+                                <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap;">
+                                    <strong style="font-size:15px;">${escapeHtml(s.name)}</strong>
+                                    <span class="status-pill st-${escapeHtml(st)}">${escapeHtml(st)}</span>
+                                </div>
+                                <div style="font-size:12px; color:var(--muted); margin-top:2px;">
+                                    ক্যাটাগরি: ${escapeHtml(s.newCategoryName ? `${s.newCategoryName} (নতুন)` : s.categoryLabel)} • ধরন: <strong>${condLabel}</strong>
+                                </div>
+                                <div style="font-size:12px; margin-top:3px;">
+                                    মূল সাইট দাম: <strong>৳${s.price}</strong> | রিসেলার পাইকারি: <strong>৳${s.resellerPrice}</strong> | স্টক: ${s.stock}
+                                </div>
+                                ${s.rejectReason ? `<div style="font-size:11px; color:#dc2626; margin-top:3px;">কারণ: ${escapeHtml(s.rejectReason)}</div>` : ''}
+                                <div style="font-size:11px; color:#94a3b8; margin-top:2px;">${formatDate(s.createdAt)}</div>
                             </div>
-                            <div style="font-size:12px; color:var(--muted); margin-top:2px;">
-                                ক্যাটাগরি: ${escapeHtml(s.newCategoryName ? `${s.newCategoryName} (নতুন)` : s.categoryLabel)} • ধরন: <strong>${condLabel}</strong>
-                            </div>
-                            <div style="font-size:12px; margin-top:3px;">
-                                মূল সাইট দাম: <strong>৳${s.price}</strong> | রিসেলার পাইকারি: <strong>৳${s.resellerPrice}</strong> | স্টক: ${s.stock}
-                            </div>
-                            ${s.rejectReason ? `<div style="font-size:11px; color:#dc2626; margin-top:3px;">কারণ: ${escapeHtml(s.rejectReason)}</div>` : ''}
-                            <div style="font-size:11px; color:#94a3b8; margin-top:2px;">${formatDate(s.createdAt)}</div>
+                        </div>
+                        <div style="display:flex; justify-content:flex-end; gap:7px; border-top:1px solid var(--border); margin-top:9px; padding-top:8px;">
+                            <button type="button" class="btn btn-primary btn-sm" onclick="openEditSubmissionModal('${escapeHtml(s.key)}')">
+                                <i class="fas fa-pen-to-square"></i> এডিট করুন
+                            </button>
+                            <button type="button" class="btn btn-danger btn-sm" onclick="deleteResellerSubmission('${escapeHtml(s.key)}')">
+                                <i class="fas fa-trash"></i> রিমুভ করুন
+                            </button>
                         </div>
                     </div>
                 `;
             }).join('');
+        }
+
+        // Open Edit Modal for Uploaded Product
+        function openEditSubmissionModal(subKey) {
+            const s = myProductSubmissions.find(x => x.key === subKey);
+            if (!s) return;
+
+            document.getElementById('edSubKey').value = subKey;
+            document.getElementById('edName').value = s.name || '';
+            document.getElementById('edCondition').value = s.condition || 'new';
+
+            const catSel = document.getElementById('edCategory');
+            const selectedCat = s.newCategoryName ? '__NEW__' : (s.categoryId || '');
+            catSel.innerHTML = buildCategoryOptionsHtml(selectedCat);
+            document.getElementById('edNewCatName').value = s.newCategoryName || '';
+            toggleEditNewCatInput();
+
+            document.getElementById('edStock').value = Number(s.stock || 1);
+            document.getElementById('edRetailPrice').value = Number(s.price || 0);
+            document.getElementById('edWholesalePrice').value = Number(s.resellerPrice || 0);
+            document.getElementById('edVideoUrl').value = s.videoUrl || '';
+            document.getElementById('edDescription').value = s.description || '';
+
+            editSubPhotos = [...getProductImages(s)];
+            document.getElementById('edPhotoStatusTxt').innerText = `আরও ছবি যোগ করতে ট্যাপ করুন (${editSubPhotos.length}/৫টি)`;
+            renderEditSubPhotoThumbs();
+
+            openModal('editSubModal');
+        }
+
+        function toggleEditNewCatInput() {
+            const val = document.getElementById('edCategory').value;
+            document.getElementById('edNewCatWrap').style.display = val === '__NEW__' ? 'block' : 'none';
+        }
+
+        async function handleEditSubPhotosUpload(input) {
+            const files = Array.from(input.files || []);
+            if (!files.length) return;
+            const remaining = 5 - editSubPhotos.length;
+            if (remaining <= 0) {
+                input.value = '';
+                return showToast('সর্বোচ্চ ৫টি ছবি রাখা যাবে', 'error');
+            }
+            const batch = files.slice(0, remaining);
+            const span = document.getElementById('edPhotoStatusTxt');
+            span.innerText = `${batch.length}টি ছবি আপলোড হচ্ছে...`;
+
+            for (const f of batch) {
+                try {
+                    const url = await uploadToImgBB(f, 1000);
+                    editSubPhotos.push(url);
+                } catch (e) {
+                    showToast('একটি ছবি আপলোড ব্যর্থ হয়েছে', 'error');
+                }
+            }
+            span.innerText = `আরও ছবি যোগ করতে ট্যাপ করুন (${editSubPhotos.length}/৫টি)`;
+            renderEditSubPhotoThumbs();
+            input.value = '';
+        }
+
+        function renderEditSubPhotoThumbs() {
+            const box = document.getElementById('edPhotosPreview');
+            box.innerHTML = editSubPhotos.map((url, idx) => `
+                <div class="up-thumb">
+                    <img src="${escapeHtml(url)}">
+                    <button type="button" onclick="removeEditSubPhoto(${idx})">&times;</button>
+                </div>
+            `).join('');
+        }
+
+        function removeEditSubPhoto(idx) {
+            editSubPhotos.splice(idx, 1);
+            document.getElementById('edPhotoStatusTxt').innerText = `আরও ছবি যোগ করতে ট্যাপ করুন (${editSubPhotos.length}/৫টি)`;
+            renderEditSubPhotoThumbs();
+        }
+
+        async function saveEditedSubmission() {
+            const subKey = document.getElementById('edSubKey').value;
+            const s = myProductSubmissions.find(x => x.key === subKey);
+            if (!s) return;
+
+            const name = document.getElementById('edName').value.trim();
+            const condition = document.getElementById('edCondition').value;
+            const catVal = document.getElementById('edCategory').value;
+            const newCatName = document.getElementById('edNewCatName').value.trim();
+            const stock = Math.max(1, parseInt(document.getElementById('edStock').value || '1', 10));
+            const retailPrice = Number(document.getElementById('edRetailPrice').value || 0);
+            const wholesalePrice = Number(document.getElementById('edWholesalePrice').value || 0);
+            const videoUrl = document.getElementById('edVideoUrl').value.trim();
+            const description = document.getElementById('edDescription').value.trim();
+
+            if (!name) return showToast('পণ্যের নাম লিখুন', 'error');
+            if (!catVal) return showToast('ক্যাটাগরি নির্বাচন করুন', 'error');
+            if (catVal === '__NEW__' && !newCatName) return showToast('নতুন ক্যাটাগরির নাম লিখুন', 'error');
+            if (retailPrice <= 0) return showToast('সঠিক কাস্টমার বিক্রয়মূল্য দিন', 'error');
+            if (wholesalePrice <= 0 || wholesalePrice > retailPrice) {
+                return showToast('রিসেলার পাইকারি মূল্য ০-এর বেশি এবং বিক্রয়মূল্যের সমান বা কম হতে হবে', 'error');
+            }
+            if (editSubPhotos.length === 0) return showToast('কমপক্ষে ১টি ছবি রাখুন', 'error');
+            if (!description) return showToast('বিস্তারিত বিবরণ লিখুন', 'error');
+
+            const btn = document.getElementById('edSaveBtn');
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> সেভ হচ্ছে...';
+
+            try {
+                const isResubmit = s.status === 'Rejected';
+                const nextStatus = isResubmit ? 'Pending' : (s.status || 'Pending');
+                const catId = catVal === '__NEW__' ? '' : catVal;
+                const catLabel = catVal === '__NEW__' ? newCatName : getCategoryName(catVal);
+
+                const subUpdate = {
+                    name,
+                    condition,
+                    categoryId: catId,
+                    categoryLabel: catLabel,
+                    newCategoryName: catVal === '__NEW__' ? newCatName : '',
+                    price: retailPrice,
+                    resellerPrice: wholesalePrice,
+                    stock,
+                    images: [...editSubPhotos],
+                    image: editSubPhotos[0],
+                    videoUrl,
+                    description,
+                    status: nextStatus,
+                    rejectReason: isResubmit ? '' : (s.rejectReason || ''),
+                    updatedAt: Date.now()
+                };
+
+                await restUpdate(`resellerProductSubmissions/${subKey}`, subUpdate);
+
+                // If already published on main site, sync changes directly to `products/{publishedProductId}`
+                if (s.status === 'Approved' && s.publishedProductId) {
+                    const prodPatch = {
+                        name,
+                        condition,
+                        price: retailPrice,
+                        resellerPrice: wholesalePrice,
+                        stock,
+                        images: [...editSubPhotos],
+                        image: editSubPhotos[0],
+                        videoUrl,
+                        description
+                    };
+                    if (catId) prodPatch.category = catId;
+                    await restUpdate(`products/${s.publishedProductId}`, prodPatch);
+                    if (productsData[s.publishedProductId]) {
+                        productsData[s.publishedProductId] = { ...productsData[s.publishedProductId], ...prodPatch };
+                        localStorage.removeItem(CACHE_KEY);
+                        renderResellerProducts();
+                    }
+                }
+
+                sendNtfyPush(
+                    isResubmit ? `পুনরায় পণ্য সাবমিট (${name})` : `পণ্য এডিট হয়েছে (${name})`,
+                    `সেলার: ${currentReseller.shopName} (${currentResellerMobile})\nনতুন দাম: ৳${retailPrice} (পাইকারি: ৳${wholesalePrice})`,
+                    'pencil2',
+                    'default'
+                );
+
+                Object.assign(s, subUpdate);
+                renderMyUploadedProducts();
+                closeModal('editSubModal');
+                showToast(isResubmit ? 'পণ্যটি পুনরায় অ্যাপ্রুভালের জন্য জমা হয়েছে!' : 'পণ্যের তথ্য সফলভাবে আপডেট হয়েছে!', 'success');
+            } catch (e) {
+                console.error(e);
+                showToast('পণ্য আপডেট করতে সমস্যা হয়েছে!', 'error');
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = '<i class="fas fa-save"></i> পরিবর্তন সেভ করুন';
+            }
+        }
+
+        // Remove / Delete Uploaded Product (Removes from both submissions & main site if published)
+        function deleteResellerSubmission(subKey) {
+            const s = myProductSubmissions.find(x => x.key === subKey);
+            if (!s) return;
+
+            showConfirmAction(
+                'পণ্য রিমুভ করুন',
+                `"${s.name}" পণ্যটি সম্পূর্ণভাবে মুছে ফেলতে চান? (পাবলিশ করা থাকলে মূল ওয়েবসাইট থেকেও সরে যাবে)`,
+                async () => {
+                    try {
+                        await restDelete(`resellerProductSubmissions/${subKey}`);
+                        if (s.publishedProductId) {
+                            await restDelete(`products/${s.publishedProductId}`);
+                            delete productsData[s.publishedProductId];
+                            localStorage.removeItem(CACHE_KEY);
+                            renderResellerProducts();
+                        }
+                        myProductSubmissions = myProductSubmissions.filter(x => x.key !== subKey);
+                        renderMyUploadedProducts();
+                        showToast('পণ্যটি সফলভাবে রিমুভ করা হয়েছে!', 'success');
+                    } catch (e) {
+                        console.error(e);
+                        showToast('পণ্য রিমুভ করতে সমস্যা হয়েছে!', 'error');
+                    }
+                }
+            );
         }
 
         // ============================================================
@@ -2717,7 +3029,6 @@
                 `;
             }
 
-            // Advance Courier Charge Wallet Info Box
             const wcBox = document.getElementById('ofWalletCourierBox');
             const submitBtn = document.getElementById('ofSubmitBtn');
             if (walletBal < delivery) {
@@ -2768,7 +3079,6 @@
             btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> অর্ডার কনফার্ম হচ্ছে...';
 
             try {
-                // Re-fetch latest wallet balance to prevent race conditions
                 const latestProfile = await restGet(`resellers/${currentResellerMobile}`);
                 const currentBal = Number(latestProfile?.walletBalance ?? currentReseller.walletBalance ?? 0);
                 if (currentBal < delivery) {
@@ -2834,7 +3144,6 @@
                     })
                 ]);
 
-                // Push to ntfy
                 sendNtfyPush(
                     `নতুন রিসেলার অর্ডার #${orderId}`,
                     `রিসেলার: ${currentReseller.shopName} (${currentResellerMobile})\nপণ্য: ${p.name} ×${qty}\nক্রেতা: ${custName} (${custMobile})\nকুরিয়ার চার্জ ৳${delivery} ওয়ালেট থেকে কর্তন`,
@@ -3092,7 +3401,6 @@
         }
 
         function renderWalletSection() {
-            // Recharge History
             const rcBox = document.getElementById('rechargeHistoryList');
             if (resellerRecharges.length === 0) {
                 rcBox.innerHTML = `<div class="empty-box" style="padding:18px;">কোনো ওয়ালেট রিচার্জ রিকোয়েস্ট নেই।</div>`;
@@ -3110,7 +3418,6 @@
                 `).join('');
             }
 
-            // Withdraw History
             const wdBox = document.getElementById('withdrawHistoryList');
             if (resellerWithdraws.length === 0) {
                 wdBox.innerHTML = `<div class="empty-box" style="padding:18px;">কোনো উইথড্র রিকোয়েস্ট নেই।</div>`;
@@ -3128,7 +3435,6 @@
                 `).join('');
             }
 
-            // My Referrals
             const refBox = document.getElementById('myReferralsList');
             if (myReferrals.length === 0) {
                 refBox.innerHTML = `<div class="empty-box" style="padding:18px;">এখনো কেউ আপনার রেফারে যুক্ত হয়নি। কোড শেয়ার করে ৳${shopSettings.resellerRefBonus ?? 70} করে আয় করুন!</div>`;
@@ -3149,7 +3455,6 @@
                 `).join('');
             }
 
-            // Passbook Logs
             const pbBox = document.getElementById('walletPassbookList');
             if (resellerPassbook.length === 0) {
                 pbBox.innerHTML = `<div class="empty-box" style="padding:18px;">এখনো কোনো লেনদেন হয়নি।</div>`;
@@ -3225,8 +3530,25 @@
         }
 
         // ============================================================
-        // 16. PROFILE UPDATE
+        // 16. PROFILE & AVATAR UPDATE
         // ============================================================
+        async function handleProfileAvatarChange(input) {
+            const file = input.files[0];
+            if (!file || !currentResellerMobile) return;
+            input.value = '';
+            showToast('প্রোফাইল ছবি আপলোড হচ্ছে...', 'info');
+            try {
+                const photoUrl = await uploadToImgBB(file, 600);
+                await restUpdate(`resellers/${currentResellerMobile}`, { photoUrl });
+                currentReseller.photoUrl = photoUrl;
+                document.getElementById('profAvatar').src = photoUrl;
+                showToast('প্রোফাইল ছবি সফলভাবে পরিবর্তন হয়েছে!', 'success');
+            } catch (e) {
+                console.error(e);
+                showToast('ছবি পরিবর্তন করা যায়নি! আবার চেষ্টা করুন।', 'error');
+            }
+        }
+
         async function updateResellerProfile() {
             const shopName = document.getElementById('profShopName').value.trim();
             const payMethod = document.getElementById('profPayMethod').value;
@@ -3251,11 +3573,12 @@
         }
 
         // ============================================================
-        // 17. NOTIFICATIONS & ON-DEMAND LIVE SUPPORT CHAT
+        // 17. NOTIFICATIONS (READ + DELETE SINGLE & CLEAR ALL) & LIVE CHAT
         // ============================================================
         function getAllNotifs() {
             const list = [];
             for (const [id, n] of Object.entries(globalNotifs)) {
+                if (dismissedGlobalIds.includes(id)) continue;
                 list.push({ id, scope: 'global', ...n, isRead: seenGlobalIds.includes(id) });
             }
             for (const [id, n] of Object.entries(resellerNotifs)) {
@@ -3271,32 +3594,75 @@
             b.style.display = unread > 0 ? 'flex' : 'none';
         }
 
-        function openNotificationsModal() {
+        function renderNotificationsList() {
             const list = getAllNotifs();
             const box = document.getElementById('notifListBody');
+            const clearBtn = document.getElementById('clearAllNotifsBtn');
+            clearBtn.style.display = list.length > 0 ? 'inline-flex' : 'none';
+
             if (list.length === 0) {
                 box.innerHTML = `<div class="empty-box"><i class="fas fa-bell-slash"></i>কোনো নোটিফিকেশন নেই।</div>`;
-            } else {
-                box.innerHTML = list.map(n => `
-                    <div class="list-card" style="${n.isRead ? '' : 'background:#eef2ff; border-color:#c7d2fe;'}">
+                return;
+            }
+
+            box.innerHTML = list.map(n => `
+                <div class="list-card" style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px; ${n.isRead ? '' : 'background:#eef2ff; border-color:#c7d2fe;'}">
+                    <div style="flex:1; min-width:0;">
                         <strong style="font-size:14px;">${n.scope === 'global' ? '📢 ' : '🎉 '}${escapeHtml(n.title)}</strong>
                         <div style="font-size:13px; color:#475569; margin-top:2px;">${escapeHtml(n.message)}</div>
                         <div style="font-size:11px; color:#94a3b8; margin-top:4px;">${formatDate(n.timestamp)}</div>
                     </div>
-                `).join('');
-            }
+                    <button type="button" class="btn btn-outline btn-sm" style="color:var(--danger); padding:5px 8px;" onclick="deleteSingleNotif('${n.scope}', '${escapeHtml(n.id)}')" title="মুছুন">
+                        <i class="fas fa-trash"></i>
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        function openNotificationsModal() {
+            renderNotificationsList();
             openModal('notifModal');
+            const list = getAllNotifs();
             for (const n of list) {
                 if (!n.isRead) {
                     if (n.scope === 'global') seenGlobalIds.push(n.id);
                     else {
                         n.read = true;
+                        if (resellerNotifs[n.id]) resellerNotifs[n.id].read = true;
                         restUpdate(`notifications/resellers/${currentResellerMobile}/${n.id}`, { read: true }).catch(() => {});
                     }
                 }
             }
             localStorage.setItem('bdUniqueResellerSeenNotifs', JSON.stringify(seenGlobalIds));
             updateNotifBadge();
+        }
+
+        async function deleteSingleNotif(scope, id) {
+            if (scope === 'global') {
+                if (!dismissedGlobalIds.includes(id)) dismissedGlobalIds.push(id);
+                localStorage.setItem('bdUniqueResellerDismissedNotifs', JSON.stringify(dismissedGlobalIds));
+            } else {
+                delete resellerNotifs[id];
+                restDelete(`notifications/resellers/${currentResellerMobile}/${id}`).catch(() => {});
+            }
+            renderNotificationsList();
+            updateNotifBadge();
+            showToast('নোটিফিকেশন মুছে ফেলা হয়েছে', 'info');
+        }
+
+        async function clearAllNotifs() {
+            for (const id of Object.keys(globalNotifs)) {
+                if (!dismissedGlobalIds.includes(id)) dismissedGlobalIds.push(id);
+            }
+            localStorage.setItem('bdUniqueResellerDismissedNotifs', JSON.stringify(dismissedGlobalIds));
+
+            resellerNotifs = {};
+            if (currentResellerMobile) {
+                restDelete(`notifications/resellers/${currentResellerMobile}`).catch(() => {});
+            }
+            renderNotificationsList();
+            updateNotifBadge();
+            showToast('সব নোটিফিকেশন মুছে ফেলা হয়েছে!', 'success');
         }
 
         function openChatModal(prefill = '') {
